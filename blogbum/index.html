@@ -271,7 +271,7 @@
 
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function plain(html) { var d = document.createElement("div"); d.innerHTML = html || ""; return (d.textContent || "").trim(); }
-  function isService(p) { return plain(p.text) === "Channel created" || plain(p.text) === "Channel created."; }
+  function isService(p) { var s = plain(p.text); return s === "Channel created" || s === "Channel created." || s.charAt(0) === "/"; }
   function fmtDate(unix) { try { var d = new Date(unix * 1000); return d.toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" }) + " · " + d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
   function fmtSize(n) { if (!n) return ""; if (n < 1024) return n + " B"; if (n < 1048576) return (n / 1024).toFixed(0) + " KB"; return (n / 1048576).toFixed(1) + " MB"; }
   function mediaUrl(m) { if (m.file_id) return API + "?file_id=" + encodeURIComponent(m.file_id); return m.url || ""; }
