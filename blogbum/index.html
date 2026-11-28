@@ -110,6 +110,27 @@
   #toast.show { transform: translate(-50%, 0); opacity: 1; }
   footer { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; text-align: center; color: var(--muted); font-size: 14px; }
   footer b { color: var(--ink); }
+
+  /* Animaciones de carga */
+  .post { animation: fadeUp .35s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .skeleton { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-bottom: 18px; }
+  .sk { height: 14px; border-radius: 999px; margin-bottom: 10px; background: linear-gradient(90deg, var(--chip) 25%, var(--line) 50%, var(--chip) 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  .brand b { display: inline-block; animation: bob 2.4s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+  /* Banner de notificación (aviso) */
+  #notify-banner { position: fixed; top: 64px; left: 50%; transform: translate(-50%, -140%); width: min(680px, calc(100% - 24px)); background: var(--ink); color: var(--bg); border-radius: 14px; padding: 14px 16px; z-index: 30; box-shadow: 0 10px 30px rgba(0,0,0,.3); transition: transform .35s ease; cursor: pointer; }
+  #notify-banner.show { transform: translate(-50%, 0); }
+  #notify-banner b { display: block; font-size: 15px; }
+  #notify-banner span { font-size: 14px; opacity: .85; }
+  /* Modal de aviso */
+  #alert-modal { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 40; display: none; align-items: center; justify-content: center; padding: 20px; }
+  #alert-modal.show { display: flex; }
+  .modal-card { background: var(--card); color: var(--ink); border-radius: 20px; padding: 24px; max-width: 440px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,.35); animation: pop .25s ease both; text-align: center; }
+  @keyframes pop { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
+  .modal-card h3 { font-size: 21px; margin-bottom: 8px; }
+  .modal-card p { color: var(--muted); font-size: 16px; }
   @media (max-width: 640px) {
     nav { display: none; }
     #menu-btn { display: flex; }
@@ -222,6 +243,8 @@
 </main>
 
 <button id="toast" type="button">Hay publicaciones nuevas · Ver</button>
+<div id="notify-banner"><b id="notify-title"></b><span id="notify-body"></span></div>
+<div id="alert-modal"><div class="modal-card"><h3 id="modal-title"></h3><p id="modal-body"></p><button class="btn" id="modal-close">Entendido</button></div></div>
 
 <script>
 (function () {
@@ -398,6 +421,25 @@
       else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast.textContent = "Enlace copiado"; toast.classList.add("show"); setTimeout(function () { toast.classList.remove("show"); }, 2000); });
     }
   });
+
+  var seenAlert = lsGet("blogbum_seen_alert", 0);
+  function showAlert(a) {
+    if (!a || !a.id || a.id === seenAlert) return;
+    if (a.kind === "modal") {
+      document.getElementById("modal-title").textContent = a.title || "BlogBum";
+      document.getElementById("modal-body").textContent = a.body || "";
+      document.getElementById("alert-modal").classList.add("show");
+    } else {
+      document.getElementById("notify-title").textContent = a.title || "Aviso";
+      document.getElementById("notify-body").textContent = a.body || "";
+      var b = document.getElementById("notify-banner"); b.classList.add("show");
+      setTimeout(function () { b.classList.remove("show"); }, 9000);
+    }
+    seenAlert = a.id; lsSet("blogbum_seen_alert", a.id);
+  }
+  document.getElementById("modal-close").addEventListener("click", function () { document.getElementById("alert-modal").classList.remove("show"); });
+  document.getElementById("alert-modal").addEventListener("click", function (e) { if (e.target.id === "alert-modal") e.target.classList.remove("show"); });
+  document.getElementById("notify-banner").addEventListener("click", function () { this.classList.remove("show"); });
   function showState(html) { feed.innerHTML = '<div class="state">' + html + '</div>'; }
   function load(initial) {
     return fetch(API + "?t=" + Date.now(), { cache: "no-store" })
@@ -405,6 +447,7 @@
       .then(function (j) {
         if (!j || !j.ok) throw new Error("bad");
         var posts = (j.posts || []).filter(function (p) { return !isService(p); });
+        if (j.alert) showAlert(j.alert);
         if (!posts.length) { showState("<b>Aún no hay publicaciones.</b>Vuelve pronto, el primer post está en camino."); return; }
         allPosts = posts;
         if (initial) { renderFeed(); renderTopics(); renderProfile(); firstId = posts[0].id; document.getElementById("stat-updated").textContent = fmtDate(Math.floor(Date.now() / 1000)).split(" · ")[1] || ""; }
@@ -416,7 +459,7 @@
       .catch(function () { if (initial) showState("<b>No pude cargar el blog.</b>Revisa tu conexión e inténtalo de nuevo.<br><button class=\"retry\" onclick=\"location.reload()\">Reintentar</button>"); });
   }
   document.addEventListener("visibilitychange", function () { if (document.hidden) { if (timer) { clearInterval(timer); timer = null; } } else if (!timer) { timer = setInterval(function () { load(false); }, 30000); } });
-  feed.innerHTML = '<div class="state"><div class="spinner"></div>Cargando el blog…</div>';
+  feed.innerHTML = '<div class="skeleton"><div class="sk" style="width:40%"></div><div class="sk" style="width:90%"></div><div class="sk" style="width:75%"></div></div><div class="skeleton"><div class="sk" style="width:35%"></div><div class="sk" style="width:85%"></div><div class="sk" style="width:60%"></div></div><div class="skeleton"><div class="sk" style="width:45%"></div><div class="sk" style="width:80%"></div></div>';
   renderProfile();
   load(true);
   timer = setInterval(function () { load(false); }, 30000);
