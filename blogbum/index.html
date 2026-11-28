@@ -4,136 +4,199 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BlogBum — El blog personal del creador de TecnoBum</title>
-<meta name="description" content="BlogBum: tecnología, apps y cosas que voy construyendo. El blog personal del creador de TecnoBum.">
+<meta name="description" content="BlogBum: tecnología, apps y cosas que voy construyendo.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='700' fill='white' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
 <style>
   :root {
-    --ink: #111111;
-    --muted: #6b7280;
-    --line: #e8e8e8;
-    --bg: #fafafa;
-    --card: #ffffff;
-    --accent: #2563eb;
-    --accent-soft: #dbeafe;
-    --radius: 18px;
+    --ink: #111111; --muted: #6b7280; --line: #e8e8e8; --bg: #fafafa;
+    --card: #ffffff; --accent: #2563eb; --accent-soft: #dbeafe; --radius: 18px;
+    --chip: #f3f4f6;
+  }
+  [data-theme="dark"] {
+    --ink: #f3f4f6; --muted: #9ca3af; --line: #2a2f3a; --bg: #0f1115;
+    --card: #171a21; --accent: #60a5fa; --accent-soft: #1e3a5f; --chip: #1f2430;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    line-height: 1.6;
-    font-size: 17px;
-  }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; font-size: 17px; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
+  button { font-family: inherit; }
 
-  header {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(250, 250, 250, 0.88);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
-  }
-  .bar {
-    max-width: 680px; margin: 0 auto; padding: 14px 20px;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  }
-  .brand { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+  header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .bar { max-width: 760px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+  .brand { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; cursor: pointer; white-space: nowrap; }
   .brand span { color: var(--accent); }
-  .live {
-    display: inline-flex; align-items: center; gap: 7px;
-    font-size: 13px; font-weight: 600; color: var(--muted);
-    border: 1px solid var(--line); background: #fff;
-    border-radius: 999px; padding: 5px 11px;
-  }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34,197,94,.5); animation: pulse 2s infinite; }
+  .live { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 5px 10px; white-space: nowrap; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: pulse 2s infinite; }
   @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.45); } 70% { box-shadow: 0 0 0 7px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+  nav { display: flex; gap: 2px; margin-left: auto; }
+  nav button { border: none; background: none; color: var(--muted); font-size: 14px; font-weight: 600; padding: 8px 10px; border-radius: 999px; cursor: pointer; }
+  nav button.active { background: var(--accent-soft); color: var(--accent); }
+  .icon-btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 50%; width: 36px; height: 36px; cursor: pointer; font-size: 16px; flex: none; display: flex; align-items: center; justify-content: center; }
+  .avatar-btn { background: var(--accent); color: #fff; font-weight: 800; font-size: 15px; border: none; }
+  #menu-btn { display: none; }
+  .mobile-nav { display: none; max-width: 760px; margin: 0 auto; padding: 0 16px 12px; gap: 6px; flex-wrap: wrap; }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav button { border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+  .mobile-nav button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-  main { max-width: 680px; margin: 0 auto; padding: 0 16px 64px; }
-  .hero { padding: 34px 6px 22px; }
-  .hero h1 { font-size: 30px; line-height: 1.2; letter-spacing: -0.8px; font-weight: 800; }
-  .hero p { margin-top: 10px; color: var(--muted); font-size: 17px; max-width: 520px; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 16px 64px; }
+  .view { display: none; padding-top: 20px; }
+  .view.active { display: block; }
+  h2 { font-size: 22px; letter-spacing: -0.5px; margin-bottom: 6px; }
+  .sub { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
 
-  .post {
-    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 20px; margin-bottom: 18px;
-    box-shadow: 0 1px 2px rgba(0,0,0,.03);
-  }
-  .post time { display: block; font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: .02em; margin-bottom: 8px; }
+  .toolbar { display: flex; gap: 10px; margin-bottom: 14px; }
+  .toolbar input { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 11px 16px; font-size: 15px; outline: none; }
+  .toolbar input:focus { border-color: var(--accent); }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .chip { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .stats { display: flex; gap: 10px; margin-bottom: 18px; }
+  .stat { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-align: center; }
+  .stat b { display: block; font-size: 20px; }
+  .stat span { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+  .post { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-bottom: 18px; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+  .post time { display: block; font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
   .post .text { font-size: 17px; overflow-wrap: break-word; }
-  .post .text pre { background: #f3f4f6; border-radius: 10px; padding: 12px; overflow-x: auto; font-size: 14px; margin: 10px 0; }
-  .post .text code { background: #f3f4f6; border-radius: 6px; padding: 1px 6px; font-size: .88em; }
+  .post .text pre { background: var(--chip); border-radius: 10px; padding: 12px; overflow-x: auto; font-size: 14px; margin: 10px 0; }
+  .post .text code { background: var(--chip); border-radius: 6px; padding: 1px 6px; font-size: .88em; }
   .post .text pre code { background: none; padding: 0; }
   .post .text .spoiler { background: #111; color: #111; border-radius: 4px; padding: 0 4px; cursor: pointer; }
-  .post .text .spoiler:hover, .post .text .spoiler:active { color: #fff; }
-
+  .post .text .spoiler:hover { color: #fff; }
   .media { margin-top: 14px; }
   .media img.photo { display: block; width: 100%; border-radius: 12px; background: #f3f4f6; }
   .media img.sticker { display: block; width: 180px; max-width: 60%; margin: 0 auto; }
   .media video { display: block; width: 100%; border-radius: 12px; background: #000; }
   .media audio { width: 100%; margin-top: 4px; }
-  .voice-row { display: flex; align-items: center; gap: 10px; background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .voice-row { display: flex; align-items: center; gap: 10px; background: var(--chip); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
   .voice-row audio { flex: 1; min-width: 0; }
-  .voice-ic { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; color: var(--accent); }
-  .doc-row { display: flex; align-items: center; gap: 12px; background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
-  .doc-ic { flex: none; width: 38px; height: 38px; border-radius: 10px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; color: var(--accent); }
+  .doc-row { display: flex; align-items: center; gap: 12px; background: var(--chip); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
   .doc-meta { min-width: 0; flex: 1; }
   .doc-meta b { display: block; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .doc-meta span { font-size: 13px; color: var(--muted); }
-
   .poll { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 14px; }
   .poll h3 { font-size: 16px; margin-bottom: 10px; }
   .opt { margin-bottom: 8px; }
   .opt-top { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; margin-bottom: 4px; }
-  .opt-top b { font-weight: 600; }
   .opt-top span { color: var(--muted); font-size: 13px; white-space: nowrap; }
-  .bar { height: 8px; border-radius: 999px; background: #eef2f7; overflow: hidden; }
-  .bar i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+  .pbar { height: 8px; border-radius: 999px; background: var(--chip); overflow: hidden; }
+  .pbar i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
   .poll-total { font-size: 13px; color: var(--muted); margin-top: 6px; }
-
   .post-foot { display: flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 13px; color: var(--muted); }
-  .post-foot svg { flex: none; }
+  .actions { display: flex; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .act { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .act.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
 
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; cursor: pointer; }
+  .card b { display: block; font-size: 17px; margin-bottom: 4px; }
+  .card p { color: var(--muted); font-size: 14px; }
+  .card .n { font-size: 12px; color: var(--accent); font-weight: 700; margin-top: 8px; display: block; }
+  .author { display: flex; gap: 16px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
+  .big-avatar { width: 72px; height: 72px; border-radius: 20px; background: #111; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 800; flex: none; }
+  .profile-form label { display: block; font-size: 14px; font-weight: 600; margin: 14px 0 6px; }
+  .profile-form input, .profile-form textarea, .profile-form select { width: 100%; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 12px; padding: 11px 14px; font-size: 15px; outline: none; }
+  .btn { border: none; background: var(--accent); color: #fff; border-radius: 999px; padding: 11px 22px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 16px; }
+  .btn.ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
   .state { text-align: center; color: var(--muted); padding: 48px 20px; font-size: 16px; }
   .state b { color: var(--ink); display: block; font-size: 19px; margin-bottom: 6px; }
   .spinner { width: 26px; height: 26px; margin: 0 auto 14px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--accent); animation: spin 0.8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
-  .retry { margin-top: 14px; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 9px 18px; font-size: 15px; font-weight: 600; cursor: pointer; }
-
-  #toast {
-    position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 80px);
-    background: var(--ink); color: #fff; border-radius: 999px; padding: 11px 18px;
-    font-size: 15px; font-weight: 600; cursor: pointer; z-index: 20;
-    opacity: 0; transition: transform .3s ease, opacity .3s ease;
-    box-shadow: 0 8px 24px rgba(0,0,0,.25); border: none; white-space: nowrap;
-  }
+  .retry { margin-top: 14px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 9px 18px; font-size: 15px; font-weight: 600; cursor: pointer; }
+  #toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 80px); background: var(--ink); color: var(--bg); border-radius: 999px; padding: 11px 18px; font-size: 15px; font-weight: 600; cursor: pointer; z-index: 20; opacity: 0; transition: transform .3s ease, opacity .3s ease; box-shadow: 0 8px 24px rgba(0,0,0,.25); border: none; white-space: nowrap; }
   #toast.show { transform: translate(-50%, 0); opacity: 1; }
-
-  footer { max-width: 680px; margin: 0 auto; padding: 0 20px 40px; text-align: center; color: var(--muted); font-size: 14px; }
+  footer { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; text-align: center; color: var(--muted); font-size: 14px; }
   footer b { color: var(--ink); }
-
-  @media (max-width: 480px) {
+  @media (max-width: 640px) {
+    nav { display: none; }
+    #menu-btn { display: flex; }
+    .grid { grid-template-columns: 1fr; }
     body { font-size: 16px; }
-    .hero h1 { font-size: 26px; }
     .post { padding: 16px; }
+    .live { display: none; }
   }
 </style>
 </head>
 <body>
 <header>
   <div class="bar">
-    <div class="brand">Blog<span>Bum</span></div>
+    <div class="brand" id="brand">Blog<span>Bum</span></div>
     <div class="live"><span class="dot"></span>En vivo</div>
+    <nav id="nav">
+      <button data-view="inicio" class="active">Inicio</button>
+      <button data-view="explorar">Explorar</button>
+      <button data-view="autor">Autor</button>
+      <button data-view="guardados">Guardados</button>
+      <button data-view="perfil">Perfil</button>
+    </nav>
+    <button class="icon-btn" id="theme-btn" title="Modo oscuro / claro">&#9790;</button>
+    <button class="icon-btn avatar-btn" id="avatar-btn" title="Mi perfil">B</button>
+    <button class="icon-btn" id="menu-btn" title="Menú">&#9776;</button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav">
+    <button data-view="inicio" class="active">Inicio</button>
+    <button data-view="explorar">Explorar</button>
+    <button data-view="autor">Autor</button>
+    <button data-view="guardados">Guardados</button>
+    <button data-view="perfil">Perfil</button>
   </div>
 </header>
 
 <main>
-  <div class="hero">
-    <h1>El blog personal del creador de TecnoBum.</h1>
-    <p>Tecnología, apps y cosas que voy construyendo. Publicado en vivo, sin ruido.</p>
-  </div>
-  <div id="feed"></div>
+  <section class="view active" id="view-inicio">
+    <div class="toolbar"><input id="search" type="search" placeholder="Buscar en el blog…"></div>
+    <div class="chips" id="chips">
+      <button class="chip active" data-filter="todos">Todos</button>
+      <button class="chip" data-filter="foto">Fotos</button>
+      <button class="chip" data-filter="video">Videos</button>
+      <button class="chip" data-filter="audio">Audios</button>
+      <button class="chip" data-filter="encuesta">Encuestas</button>
+      <button class="chip" data-filter="documento">Archivos</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="stat-posts">–</b><span>Publicaciones</span></div>
+      <div class="stat"><b id="stat-saved">0</b><span>Guardadas</span></div>
+      <div class="stat"><b id="stat-updated">–</b><span>Última actualización</span></div>
+    </div>
+    <div id="feed"></div>
+  </section>
+
+  <section class="view" id="view-explorar">
+    <h2>Explorar</h2>
+    <p class="sub">Temas del blog. Toca uno para filtrar las publicaciones.</p>
+    <div class="grid" id="topics"></div>
+    <h2 style="margin-top:28px;">Más vistos</h2>
+    <p class="sub">Las publicaciones con más vistas.</p>
+    <div id="top-viewed"></div>
+  </section>
+
+  <section class="view" id="view-autor">
+    <h2>Autor</h2>
+    <p class="sub">Quién escribe BlogBum.</p>
+    <div class="author">
+      <div class="big-avatar">B</div>
+      <div><b style="font-size:19px;">Creador de TecnoBum</b><p style="color:var(--muted);font-size:15px;margin-top:4px;">Desarrollador cubano. Publica apps Android bajo la marca TecnoBum y escribe aquí sobre tecnología, apps y lo que va construyendo.</p></div>
+    </div>
+    <div class="grid">
+      <div class="card" data-goto="inicio"><b>Últimas publicaciones</b><p>Lo más reciente del blog, en vivo.</p><span class="n">Ver feed →</span></div>
+      <div class="card" data-goto="explorar"><b>Temas</b><p>Explora por tema y por tipo de contenido.</p><span class="n">Explorar →</span></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-guardados">
+    <h2>Guardados</h2>
+    <p class="sub">Tus publicaciones guardadas en este dispositivo.</p>
+    <div id="saved-feed"></div>
+  </section>
+
+  <section class="view" id="view-perfil">
+    <h2>Mi perfil</h2>
+    <p class="sub">Crea tu perfil de lector. Se guarda solo en tu teléfono.</p>
+    <div id="profile-box"></div>
+  </section>
 </main>
 
 <footer><b>BlogBum</b> · El blog personal del creador de TecnoBum</footer>
@@ -144,138 +207,196 @@
   var API = "https://ai-telegram-bot-rho.vercel.app/api/blogbum";
   var feed = document.getElementById("feed");
   var toast = document.getElementById("toast");
-  var firstId = 0;
-  var timer = null;
+  var firstId = 0, timer = null, allPosts = [], filter = "todos", query = "";
 
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-  function fmtDate(unix) {
-    try {
-      var d = new Date(unix * 1000);
-      return d.toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" }) +
-        " · " + d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
-    } catch (e) { return ""; }
-  }
-  function fmtSize(n) {
-    if (!n) return "";
-    if (n < 1024) return n + " B";
-    if (n < 1048576) return (n / 1024).toFixed(0) + " KB";
-    return (n / 1048576).toFixed(1) + " MB";
-  }
-  function mediaUrl(m) {
-    if (m.file_id) return API + "?file_id=" + encodeURIComponent(m.file_id);
-    return m.url || "";
-  }
-  function fmtDur(s) {
-    if (!s) return "";
-    var m = Math.floor(s / 60), r = s % 60;
-    return m + ":" + (r < 10 ? "0" : "") + r;
-  }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function plain(html) { var d = document.createElement("div"); d.innerHTML = html || ""; return (d.textContent || "").trim(); }
+  function isService(p) { return plain(p.text) === "Channel created" || plain(p.text) === "Channel created."; }
+  function fmtDate(unix) { try { var d = new Date(unix * 1000); return d.toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" }) + " · " + d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
+  function fmtSize(n) { if (!n) return ""; if (n < 1024) return n + " B"; if (n < 1048576) return (n / 1024).toFixed(0) + " KB"; return (n / 1048576).toFixed(1) + " MB"; }
+  function mediaUrl(m) { if (m.file_id) return API + "?file_id=" + encodeURIComponent(m.file_id); return m.url || ""; }
+  function fmtDur(s) { if (!s) return ""; var m = Math.floor(s / 60), r = s % 60; return m + ":" + (r < 10 ? "0" : "") + r; }
+  function lsGet(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function savedIds() { return lsGet("blogbum_saved", []); }
+  function likedIds() { return lsGet("blogbum_liked", []); }
 
   function renderMedia(m) {
-    var url = mediaUrl(m);
-    if (!url) return "";
+    var url = mediaUrl(m); if (!url) return "";
     switch (m.kind) {
-      case "photo":
-      case "photo_url":
-        return '<div class="media"><img class="photo" loading="lazy" src="' + esc(url) + '" alt=""></div>';
-      case "sticker":
-      case "sticker_url":
-        return '<div class="media"><img class="sticker" loading="lazy" src="' + esc(url) + '" alt="' + esc(m.emoji || "") + '"></div>';
-      case "video":
-      case "video_url": {
-        var poster = m.thumb ? mediaUrl({ file_id: m.thumb }) : "";
-        return '<div class="media"><video controls preload="metadata" playsinline' + (poster ? ' poster="' + esc(poster) + '"' : "") + ' src="' + esc(url) + '"></video></div>';
-      }
-      case "animation":
-        return '<div class="media"><video controls loop muted playsinline preload="metadata" src="' + esc(url) + '"></video></div>';
-      case "video_note": {
-        var poster2 = m.thumb ? mediaUrl({ file_id: m.thumb }) : "";
-        return '<div class="media"><video controls preload="metadata" playsinline' + (poster2 ? ' poster="' + esc(poster2) + '"' : "") + ' src="' + esc(url) + '" style="border-radius:50%;width:220px;height:220px;object-fit:cover;margin:0 auto;"></video></div>';
-      }
-      case "voice":
-        return '<div class="media"><div class="voice-row"><span class="voice-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span><audio controls preload="none" src="' + esc(url) + '"></audio><span style="font-size:13px;color:var(--muted);white-space:nowrap;">' + fmtDur(m.duration) + '</span></div></div>';
-      case "audio":
-      case "audio_url":
-        return '<div class="media"><audio controls preload="none" src="' + esc(url) + '"></audio>' + (m.title ? '<div style="font-size:14px;color:var(--muted);margin-top:6px;">' + esc(m.title) + (m.performer ? ' · ' + esc(m.performer) : '') + '</div>' : '') + '</div>';
-      case "document":
-        return '<div class="media"><a class="doc-row" href="' + esc(url) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;"><span class="doc-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span><span class="doc-meta"><b>' + esc(m.name || "Archivo") + '</b><span>' + esc(fmtSize(m.size)) + (m.mime ? ' · ' + esc(m.mime) : '') + '</span></span><span style="font-size:14px;font-weight:600;color:var(--accent);">Descargar</span></a></div>';
-      default:
-        return "";
+      case "photo": case "photo_url": return '<div class="media"><img class="photo" loading="lazy" src="' + esc(url) + '" alt=""></div>';
+      case "sticker": case "sticker_url": return '<div class="media"><img class="sticker" loading="lazy" src="' + esc(url) + '" alt="' + esc(m.emoji || "") + '"></div>';
+      case "video": case "video_url": { var poster = m.thumb ? mediaUrl({ file_id: m.thumb }) : ""; return '<div class="media"><video controls preload="metadata" playsinline' + (poster ? ' poster="' + esc(poster) + '"' : "") + ' src="' + esc(url) + '"></video></div>'; }
+      case "animation": return '<div class="media"><video controls loop muted playsinline preload="metadata" src="' + esc(url) + '"></video></div>';
+      case "video_note": { var p2 = m.thumb ? mediaUrl({ file_id: m.thumb }) : ""; return '<div class="media"><video controls preload="metadata" playsinline' + (p2 ? ' poster="' + esc(p2) + '"' : "") + ' src="' + esc(url) + '" style="border-radius:50%;width:220px;height:220px;object-fit:cover;margin:0 auto;"></video></div>'; }
+      case "voice": return '<div class="media"><div class="voice-row"><span style="font-size:18px;">&#127908;</span><audio controls preload="none" src="' + esc(url) + '"></audio><span style="font-size:13px;color:var(--muted);white-space:nowrap;">' + fmtDur(m.duration) + '</span></div></div>';
+      case "audio": case "audio_url": return '<div class="media"><audio controls preload="none" src="' + esc(url) + '"></audio>' + (m.title ? '<div style="font-size:14px;color:var(--muted);margin-top:6px;">' + esc(m.title) + (m.performer ? ' · ' + esc(m.performer) : '') + '</div>' : '') + '</div>';
+      case "document": return '<div class="media"><a class="doc-row" href="' + esc(url) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;"><span style="font-size:18px;">&#128196;</span><span class="doc-meta"><b>' + esc(m.name || "Archivo") + '</b><span>' + esc(fmtSize(m.size)) + (m.mime ? ' · ' + esc(m.mime) : '') + '</span></span><span style="font-size:14px;font-weight:600;color:var(--accent);">Descargar</span></a></div>';
+      default: return "";
     }
   }
-
   function renderPoll(p) {
     if (!p) return "";
     var total = p.total || 0;
-    var rows = (p.options || []).map(function (o) {
-      var pct = total ? Math.round((o.votes / total) * 100) : 0;
-      return '<div class="opt"><div class="opt-top"><b>' + esc(o.text) + '</b><span>' + pct + '% · ' + o.votes + ' votos</span></div><div class="bar"><i style="width:' + pct + '%"></i></div></div>';
-    }).join("");
-    return '<div class="poll"><h3>' + esc(p.question) + '</h3>' + rows +
-      '<div class="poll-total">' + total + ' votos en total' + (p.closed ? ' · Encuesta cerrada' : '') + '</div></div>';
+    var rows = (p.options || []).map(function (o) { var pct = total ? Math.round((o.votes / total) * 100) : 0; return '<div class="opt"><div class="opt-top"><b>' + esc(o.text) + '</b><span>' + pct + '% · ' + o.votes + ' votos</span></div><div class="pbar"><i style="width:' + pct + '%"></i></div></div>'; }).join("");
+    return '<div class="poll"><h3>' + esc(p.question) + '</h3>' + rows + '<div class="poll-total">' + total + ' votos en total' + (p.closed ? ' · Encuesta cerrada' : '') + '</div></div>';
   }
-
   function renderPost(p) {
     var media = (p.media || []).map(renderMedia).join("");
-    var views = (typeof p.views === "number" && p.views > 0)
-      ? '<div class="post-foot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>' + p.views.toLocaleString("es-ES") + ' vistas</div>'
-      : "";
+    var saved = savedIds().indexOf(p.id) >= 0, liked = likedIds().indexOf(p.id) >= 0;
+    var views = (typeof p.views === "number" && p.views > 0) ? '<div class="post-foot">' + p.views.toLocaleString("es-ES") + ' vistas</div>' : "";
     return '<article class="post" data-id="' + p.id + '"><time>' + fmtDate(p.date) + '</time>' +
-      (p.text ? '<div class="text">' + p.text + '</div>' : "") + media + renderPoll(p.poll) + views + '</article>';
+      (p.text ? '<div class="text">' + p.text + '</div>' : "") + media + renderPoll(p.poll) + views +
+      '<div class="actions"><button class="act' + (liked ? ' on' : '') + '" data-act="like" data-id="' + p.id + '">Me gusta</button>' +
+      '<button class="act' + (saved ? ' on' : '') + '" data-act="save" data-id="' + p.id + '">' + (saved ? 'Guardado' : 'Guardar') + '</button>' +
+      '<button class="act" data-act="share" data-id="' + p.id + '">Compartir</button></div></article>';
   }
-
-  function showState(html) {
-    feed.innerHTML = '<div class="state">' + html + '</div>';
+  function postType(p) {
+    var kinds = (p.media || []).map(function (m) { return m.kind; });
+    if (p.poll) return "encuesta";
+    if (kinds.some(function (k) { return k.indexOf("photo") === 0; })) return "foto";
+    if (kinds.some(function (k) { return k.indexOf("video") === 0 || k === "animation"; })) return "video";
+    if (kinds.some(function (k) { return k === "audio" || k === "voice" || k.indexOf("audio") === 0; })) return "audio";
+    if (kinds.some(function (k) { return k === "document"; })) return "documento";
+    return "texto";
   }
-
+  function filtered() {
+    return allPosts.filter(function (p) {
+      if (isService(p)) return false;
+      if (filter !== "todos" && postType(p) !== filter) return false;
+      if (query && plain(p.text).toLowerCase().indexOf(query) < 0) return false;
+      return true;
+    });
+  }
+  function renderFeed() {
+    var list = filtered();
+    document.getElementById("stat-posts").textContent = allPosts.filter(function (p) { return !isService(p); }).length;
+    document.getElementById("stat-saved").textContent = savedIds().length;
+    if (!list.length) { feed.innerHTML = '<div class="state"><b>Sin resultados.</b>Prueba con otro filtro o búsqueda.</div>'; return; }
+    feed.innerHTML = list.map(renderPost).join("");
+  }
+  function renderSaved() {
+    var ids = savedIds();
+    var list = allPosts.filter(function (p) { return ids.indexOf(p.id) >= 0 && !isService(p); });
+    var box = document.getElementById("saved-feed");
+    box.innerHTML = list.length ? list.map(renderPost).join("") : '<div class="state"><b>Nada guardado todavía.</b>Toca Guardar en cualquier publicación.</div>';
+  }
+  function renderTopics() {
+    var topics = [
+      { name: "Tecnología", q: "", desc: "Lo último en tecnología." },
+      { name: "Apps", q: "app", desc: "Apps, Android y herramientas." },
+      { name: "Tutoriales", q: "cómo", desc: "Paso a paso, para aprender." },
+      { name: "Noticias", q: "nuevo", desc: "Novedades y lanzamientos." },
+      { name: "Opinión", q: "", desc: "Lo que pienso sobre tecnología." },
+      { name: "Herramientas", q: "herramienta", desc: "Utilidades que uso a diario." }
+    ];
+    document.getElementById("topics").innerHTML = topics.map(function (t) {
+      return '<div class="card" data-topic="' + esc(t.q) + '"><b>' + esc(t.name) + '</b><p>' + esc(t.desc) + '</p><span class="n">Ver publicaciones →</span></div>';
+    }).join("");
+    var top = allPosts.filter(function (p) { return !isService(p) && typeof p.views === "number"; }).sort(function (a, b) { return b.views - a.views; }).slice(0, 3);
+    document.getElementById("top-viewed").innerHTML = top.length ? top.map(renderPost).join("") : '<div class="state">Aún no hay vistas registradas.</div>';
+  }
+  function renderProfile() {
+    var prof = lsGet("blogbum_profile", null);
+    var box = document.getElementById("profile-box");
+    var avatar = document.getElementById("avatar-btn");
+    if (prof) {
+      avatar.textContent = (prof.name || "B").charAt(0).toUpperCase();
+      box.innerHTML = '<div class="author"><div class="big-avatar" style="background:' + esc(prof.color || "#2563eb") + '">' + esc((prof.name || "B").charAt(0).toUpperCase()) + '</div><div><b style="font-size:19px;">' + esc(prof.name) + '</b><p style="color:var(--muted);">@' + esc(prof.user || "") + '</p><p style="margin-top:6px;">' + esc(prof.bio || "") + '</p><p style="color:var(--muted);font-size:14px;margin-top:6px;">Tema favorito: ' + esc(prof.fav || "—") + '</p></div></div>' +
+        '<div class="stats"><div class="stat"><b>' + savedIds().length + '</b><span>Guardadas</span></div><div class="stat"><b>' + likedIds().length + '</b><span>Me gusta</span></div></div>' +
+        '<button class="btn" id="edit-profile">Editar perfil</button> <button class="btn ghost" id="del-profile">Borrar perfil</button>';
+      document.getElementById("edit-profile").onclick = function () { renderProfileForm(prof); };
+      document.getElementById("del-profile").onclick = function () { localStorage.removeItem("blogbum_profile"); renderProfile(); renderFeed(); };
+    } else {
+      avatar.textContent = "B";
+      renderProfileForm(null);
+    }
+  }
+  function renderProfileForm(prof) {
+    var box = document.getElementById("profile-box");
+    prof = prof || {};
+    box.innerHTML = '<form class="profile-form" id="profile-form">' +
+      '<label>Nombre</label><input name="name" required maxlength="40" placeholder="Tu nombre" value="' + esc(prof.name || "") + '">' +
+      '<label>Usuario</label><input name="user" maxlength="30" placeholder="tunombre" value="' + esc(prof.user || "") + '">' +
+      '<label>Bio</label><textarea name="bio" rows="3" maxlength="160" placeholder="Cuéntanos algo de ti…">' + esc(prof.bio || "") + '</textarea>' +
+      '<label>Tema favorito</label><select name="fav"><option>Tecnología</option><option>Apps</option><option>Tutoriales</option><option>Noticias</option><option>Opinión</option></select>' +
+      '<label>Color de avatar</label><select name="color"><option value="#2563eb">Azul</option><option value="#111111">Negro</option><option value="#dc2626">Rojo</option><option value="#059669">Verde</option><option value="#7c3aed">Morado</option></select>' +
+      '<button class="btn" type="submit">Guardar perfil</button></form>';
+    var sel = box.querySelector('select[name="fav"]'); if (prof.fav) sel.value = prof.fav;
+    var col = box.querySelector('select[name="color"]'); if (prof.color) col.value = prof.color;
+    box.querySelector("#profile-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = new FormData(e.target);
+      lsSet("blogbum_profile", { name: String(f.get("name") || "").trim(), user: String(f.get("user") || "").trim(), bio: String(f.get("bio") || "").trim(), fav: String(f.get("fav") || ""), color: String(f.get("color") || "#2563eb") });
+      renderProfile(); showView("perfil");
+    });
+  }
+  function showView(name) {
+    document.querySelectorAll(".view").forEach(function (v) { v.classList.remove("active"); });
+    var el = document.getElementById("view-" + name); if (el) el.classList.add("active");
+    document.querySelectorAll("[data-view]").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-view") === name); });
+    document.getElementById("mobile-nav").classList.remove("open");
+    if (name === "guardados") renderSaved();
+    if (name === "perfil") renderProfile();
+    if (name === "explorar") renderTopics();
+    window.scrollTo({ top: 0 });
+  }
+  document.querySelectorAll("[data-view]").forEach(function (b) { b.addEventListener("click", function () { showView(b.getAttribute("data-view")); }); });
+  document.getElementById("brand").addEventListener("click", function () { showView("inicio"); });
+  document.getElementById("avatar-btn").addEventListener("click", function () { showView("perfil"); });
+  document.getElementById("menu-btn").addEventListener("click", function () { document.getElementById("mobile-nav").classList.toggle("open"); });
+  document.getElementById("theme-btn").addEventListener("click", function () {
+    var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "" : "dark";
+    if (cur) document.documentElement.setAttribute("data-theme", "dark"); else document.documentElement.removeAttribute("data-theme");
+    lsSet("blogbum_theme", cur);
+  });
+  if (lsGet("blogbum_theme", "") === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  document.getElementById("search").addEventListener("input", function (e) { query = e.target.value.trim().toLowerCase(); renderFeed(); });
+  document.getElementById("chips").addEventListener("click", function (e) {
+    var b = e.target.closest(".chip"); if (!b) return;
+    filter = b.getAttribute("data-filter");
+    document.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("active", c === b); });
+    renderFeed();
+  });
+  document.getElementById("topics").addEventListener("click", function (e) {
+    var c = e.target.closest(".card"); if (!c) return;
+    query = c.getAttribute("data-topic") || ""; document.getElementById("search").value = query;
+    showView("inicio"); renderFeed();
+  });
+  document.querySelector("#view-autor").addEventListener("click", function (e) {
+    var c = e.target.closest("[data-goto]"); if (c) showView(c.getAttribute("data-goto"));
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-act]"); if (!b) return;
+    var id = parseInt(b.getAttribute("data-id"), 10), act = b.getAttribute("data-act");
+    if (act === "save") { var s = savedIds(); var i = s.indexOf(id); if (i >= 0) s.splice(i, 1); else s.push(id); lsSet("blogbum_saved", s); renderFeed(); renderSaved(); }
+    if (act === "like") { var l = likedIds(); var j = l.indexOf(id); if (j >= 0) l.splice(j, 1); else l.push(id); lsSet("blogbum_liked", l); renderFeed(); }
+    if (act === "share") {
+      var url = location.href.split("#")[0];
+      if (navigator.share) navigator.share({ title: "BlogBum", text: "Mira esto en BlogBum", url: url }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast.textContent = "Enlace copiado"; toast.classList.add("show"); setTimeout(function () { toast.classList.remove("show"); }, 2000); });
+    }
+  });
+  function showState(html) { feed.innerHTML = '<div class="state">' + html + '</div>'; }
   function load(initial) {
     return fetch(API + "?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!j || !j.ok) throw new Error("bad");
-        var posts = j.posts || [];
-        if (!posts.length) {
-          showState("<b>Aún no hay publicaciones.</b>Vuelve pronto, el primer post está en camino.");
-          return;
-        }
-        if (initial) {
-          feed.innerHTML = posts.map(renderPost).join("");
-          firstId = posts[0].id;
-        } else if (posts[0].id !== firstId) {
-          toast.classList.add("show");
-          toast.onclick = function () {
-            toast.classList.remove("show");
-            feed.innerHTML = posts.map(renderPost).join("");
-            firstId = posts[0].id;
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          };
-          // Refrescar también las encuestas visibles sin recargar todo.
-          var current = {};
-          feed.querySelectorAll(".post").forEach(function (el) { current[el.getAttribute("data-id")] = el; });
-          posts.forEach(function (p) {
-            var el = current[String(p.id)];
-            if (el && p.poll) {
-              var old = el.querySelector(".poll");
-              if (old) old.outerHTML = renderPoll(p.poll);
-            }
-          });
-        }
+        var posts = (j.posts || []).filter(function (p) { return !isService(p); });
+        if (!posts.length) { showState("<b>Aún no hay publicaciones.</b>Vuelve pronto, el primer post está en camino."); return; }
+        allPosts = posts;
+        if (initial) { renderFeed(); renderTopics(); renderProfile(); firstId = posts[0].id; document.getElementById("stat-updated").textContent = fmtDate(Math.floor(Date.now() / 1000)).split(" · ")[1] || ""; }
+        else if (posts[0].id !== firstId) {
+          toast.textContent = "Hay publicaciones nuevas · Ver"; toast.classList.add("show");
+          toast.onclick = function () { toast.classList.remove("show"); allPosts = posts; renderFeed(); firstId = posts[0].id; window.scrollTo({ top: 0, behavior: "smooth" }); };
+        } else { renderFeed(); }
       })
-      .catch(function () {
-        if (initial) {
-          showState("<b>No pude cargar el blog.</b>Revisa tu conexión e inténtalo de nuevo.<br><button class=\"retry\" onclick=\"location.reload()\">Reintentar</button>");
-        }
-      });
+      .catch(function () { if (initial) showState("<b>No pude cargar el blog.</b>Revisa tu conexión e inténtalo de nuevo.<br><button class=\"retry\" onclick=\"location.reload()\">Reintentar</button>"); });
   }
-
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) { if (timer) { clearInterval(timer); timer = null; } }
-    else if (!timer) { timer = setInterval(function () { load(false); }, 30000); }
-  });
-
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { if (timer) { clearInterval(timer); timer = null; } } else if (!timer) { timer = setInterval(function () { load(false); }, 30000); } });
   feed.innerHTML = '<div class="state"><div class="spinner"></div>Cargando el blog…</div>';
+  renderProfile();
   load(true);
   timer = setInterval(function () { load(false); }, 30000);
 })();
