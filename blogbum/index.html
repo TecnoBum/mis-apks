@@ -525,8 +525,13 @@
     carouselTimer = setInterval(function () { goCarousel(carouselIdx + 1); }, 4000);
   }
   function stopCarousel() { if (carouselTimer) { clearInterval(carouselTimer); carouselTimer = null; } }
-  function load(initial) {
-    return fetch(API + "?t=" + Date.now(), { cache: "no-store" })
+  var pollCount = 0;
+  function tick() { pollCount++; load(false, pollCount % 2 === 0); }
+  function load(initial, useRefresh) {
+    var first = useRefresh
+      ? fetch(API + "?refresh=1&t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).catch(function () { return null; })
+      : Promise.resolve(null);
+    return first.then(function () { return fetch(API + "?t=" + Date.now(), { cache: "no-store" }); })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!j || !j.ok) throw new Error("bad");
@@ -544,11 +549,11 @@
       })
       .catch(function () { if (initial) showState("<b>No pude cargar el blog.</b>Revisa tu conexión e inténtalo de nuevo.<br><button class=\"retry\" onclick=\"location.reload()\">Reintentar</button>"); });
   }
-  document.addEventListener("visibilitychange", function () { if (document.hidden) { if (timer) { clearInterval(timer); timer = null; } } else if (!timer) { timer = setInterval(function () { load(false); }, 30000); } });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { if (timer) { clearInterval(timer); timer = null; } } else if (!timer) { timer = setInterval(tick, 30000); } });
   feed.innerHTML = '<div class="skeleton"><div class="sk" style="width:40%"></div><div class="sk" style="width:90%"></div><div class="sk" style="width:75%"></div></div><div class="skeleton"><div class="sk" style="width:35%"></div><div class="sk" style="width:85%"></div><div class="sk" style="width:60%"></div></div><div class="skeleton"><div class="sk" style="width:45%"></div><div class="sk" style="width:80%"></div></div>';
   renderProfile();
   load(true);
-  timer = setInterval(function () { load(false); }, 30000);
+  timer = setInterval(tick, 30000);
 })();
 </script>
 </body>
