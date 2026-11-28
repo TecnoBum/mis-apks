@@ -191,9 +191,9 @@
       <button data-view="guardados">Guardados</button>
       <button data-view="perfil">Perfil</button>
     </nav>
-    <button class="icon-btn" id="theme-btn" title="Modo oscuro / claro">&#9790;</button>
+    <button class="icon-btn" id="theme-btn" title="Modo oscuro / claro" aria-label="Cambiar tema"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
     <button class="icon-btn avatar-btn" id="avatar-btn" title="Mi perfil">B</button>
-    <button class="icon-btn" id="menu-btn" title="Menú">&#9776;</button>
+    <button class="icon-btn" id="menu-btn" title="Menú" aria-label="Menú"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
   <div class="mobile-nav" id="mobile-nav">
     <button data-view="inicio" class="active">Inicio</button>
@@ -289,9 +289,9 @@
       case "video": case "video_url": { var poster = m.thumb ? mediaUrl({ file_id: m.thumb }) : ""; return '<div class="media"><video controls preload="metadata" playsinline' + (poster ? ' poster="' + esc(poster) + '"' : "") + ' src="' + esc(url) + '"></video></div>'; }
       case "animation": return '<div class="media"><video controls loop muted playsinline preload="metadata" src="' + esc(url) + '"></video></div>';
       case "video_note": { var p2 = m.thumb ? mediaUrl({ file_id: m.thumb }) : ""; return '<div class="media"><video controls preload="metadata" playsinline' + (p2 ? ' poster="' + esc(p2) + '"' : "") + ' src="' + esc(url) + '" style="border-radius:50%;width:220px;height:220px;object-fit:cover;margin:0 auto;"></video></div>'; }
-      case "voice": return '<div class="media"><div class="voice-row"><span style="font-size:18px;">&#127908;</span><audio controls preload="none" src="' + esc(url) + '"></audio><span style="font-size:13px;color:var(--muted);white-space:nowrap;">' + fmtDur(m.duration) + '</span></div></div>';
+      case "voice": return '<div class="media"><div class="voice-row"><span class="ui-icon" style="display:flex;flex:none;color:var(--muted);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg></span><audio controls preload="none" src="' + esc(url) + '"></audio><span style="font-size:13px;color:var(--muted);white-space:nowrap;">' + fmtDur(m.duration) + '</span></div></div>';
       case "audio": case "audio_url": return '<div class="media"><audio controls preload="none" src="' + esc(url) + '"></audio>' + (m.title ? '<div style="font-size:14px;color:var(--muted);margin-top:6px;">' + esc(m.title) + (m.performer ? ' · ' + esc(m.performer) : '') + '</div>' : '') + '</div>';
-      case "document": return '<div class="media"><a class="doc-row" href="' + esc(url) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;"><span style="font-size:18px;">&#128196;</span><span class="doc-meta"><b>' + esc(m.name || "Archivo") + '</b><span>' + esc(fmtSize(m.size)) + (m.mime ? ' · ' + esc(m.mime) : '') + '</span></span><span style="font-size:14px;font-weight:600;color:var(--accent);">Descargar</span></a></div>';
+      case "document": return '<div class="media"><a class="doc-row" href="' + esc(url) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;"><span class="ui-icon" style="display:flex;flex:none;color:var(--muted);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="doc-meta"><b>' + esc(m.name || "Archivo") + '</b><span>' + esc(fmtSize(m.size)) + (m.mime ? ' · ' + esc(m.mime) : '') + '</span></span><span style="font-size:14px;font-weight:600;color:var(--accent);">Descargar</span></a></div>';
       default: return "";
     }
   }
