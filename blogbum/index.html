@@ -142,13 +142,25 @@
 
   /* Tarjetas v4: cabecera con avatar, media destacada, sombra suave */
   .post { border-radius: 20px; box-shadow: 0 4px 18px rgba(0,0,0,.07); overflow: hidden; }
-  .post-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  /* Cabecera: a un lado el nombre (avatar + BlogBum) y al otro la hora y las vistas. Una sola fila, sin apilar. */
+  .post-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: nowrap; margin-bottom: 12px; }
+  .post-who { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+  .post-who b { font-size: 16px; letter-spacing: -.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .post-avatar { width: 44px; height: 44px; border-radius: 50%; background: #111; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 800; flex: none; box-shadow: 0 0 0 2px var(--card), 0 0 0 3.5px var(--line); }
   [data-theme="dark"] .post-avatar { background: var(--accent); }
-  .post-meta { min-width: 0; flex: 1; line-height: 1.35; }
-  .post-meta b { display: block; font-size: 16px; letter-spacing: -.2px; }
-  .post-meta span { font-size: 13px; color: var(--muted); }
-  .type-chip { flex: none; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; border-radius: 999px; padding: 5px 11px; white-space: nowrap; }
+  .post-when { flex: none; display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .post-when svg { flex: none; }
+  .post-head + .media { margin-top: 0; }
+  /* Menú de secciones: botones tipo píldora con icono y contador, el activo va en azul */
+  .sec-menu { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 12px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .sec-menu::-webkit-scrollbar { display: none; }
+  .sec-btn { flex: none; display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 9px 14px; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .sec-btn svg { flex: none; }
+  .sec-btn .n { background: var(--chip); color: var(--muted); border-radius: 999px; padding: 1px 7px; font-size: 12px; font-weight: 700; }
+  .sec-btn.on { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(37,99,235,.35); }
+  .sec-btn.on .n { background: rgba(255,255,255,.25); color: #fff; }
+  .sec-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .sec-tag { background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; border-radius: 999px; padding: 4px 10px; }
   .media img.photo { border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
   .media video { box-shadow: 0 2px 10px rgba(0,0,0,.12); }
   .post .text { font-size: 17.5px; line-height: 1.65; }
@@ -246,6 +258,7 @@
       <button class="chip" data-filter="encuesta">Encuestas</button>
       <button class="chip" data-filter="documento">Archivos</button>
     </div>
+    <div class="sec-menu" id="sec-menu"></div>
     <div class="stats">
       <div class="stat"><b id="stat-posts">–</b><span>Publicaciones</span></div>
       <div class="stat"><b id="stat-saved">0</b><span>Guardadas</span></div>
@@ -360,15 +373,18 @@
     return '<div class="poll"><h3>' + esc(p.question) + '</h3>' + rows + '<div class="poll-total">' + total + ' votos en total' + (p.closed ? ' · Encuesta cerrada' : '') + (myVote >= 0 ? ' · Ya votaste' : '') + '</div></div>';
   }
   function toastMsg(msg) { toast.textContent = msg; toast.classList.add("show"); setTimeout(function () { toast.classList.remove("show"); }, 2200); }
-  function typeLabel(p) { var m = { foto: "Foto", video: "Video", audio: "Audio", encuesta: "Encuesta", documento: "Archivo", texto: "Texto" }; return m[postType(p)] || "Post"; }
   function renderPost(p) {
     var media = (p.media || []).map(renderMedia).join("");
     var saved = savedIds().indexOf(p.id) >= 0, liked = likedIds().indexOf(p.id) >= 0;
     var textHtml = p.text || "";
     if (p.poll && plain(p.text).trim() === (p.poll.question || "").trim()) textHtml = "";
-    var views = (typeof p.views === "number" && p.views > 0) ? '<div class="post-foot"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>' + p.views.toLocaleString("es-ES") + ' vistas</div>' : "";
-    return '<article class="post" data-id="' + p.id + '"><div class="post-head"><span class="post-avatar">B</span><span class="post-meta"><b>BlogBum</b><span title="' + esc(fmtDate(p.date)) + '">' + fmtWhen(p.date) + '</span></span><span class="type-chip">' + typeLabel(p) + '</span></div>' +
-      (textHtml ? '<div class="text">' + textHtml + '</div>' : "") + media + renderPoll(p.poll) + views +
+    var eye = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    var when = '<span class="post-when" title="' + esc(fmtDate(p.date)) + '">' + fmtWhen(p.date) + ((typeof p.views === "number" && p.views > 0) ? ' · ' + eye + p.views.toLocaleString("es-ES") : "") + '</span>';
+    var secTags = (p.sections || []).length ? '<div class="sec-tags">' + p.sections.map(function (s) { return '<span class="sec-tag">#' + esc(s) + '</span>'; }).join("") + '</div>' : "";
+    var visual = (p.media || []).some(function (m) { var k = m.kind || ""; return k.indexOf("photo") === 0 || k.indexOf("video") === 0 || k === "animation"; });
+    var body = visual ? media + (textHtml ? '<div class="text">' + textHtml + '</div>' : "") : (textHtml ? '<div class="text">' + textHtml + '</div>' : "") + media;
+    return '<article class="post" data-id="' + p.id + '"><div class="post-head"><span class="post-who"><span class="post-avatar">B</span><b>BlogBum</b></span>' + when + '</div>' +
+      secTags + body + renderPoll(p.poll) +
       '<div class="actions"><button class="act' + (liked ? ' on' : '') + '" data-act="like" data-id="' + p.id + '"><svg class="ic-heart" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Me gusta</button>' +
       '<button class="act' + (saved ? ' on' : '') + '" data-act="save" data-id="' + p.id + '"><svg class="ic-save" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>' + (saved ? 'Guardado' : 'Guardar') + '</button>' +
       '<button class="act" data-act="share" data-id="' + p.id + '"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir</button></div></article>';
@@ -382,9 +398,48 @@
     if (kinds.some(function (k) { return k === "document"; })) return "documento";
     return "texto";
   }
+  var section = "todas";
+  function secIcon(name) {
+    var k = (name || "").toLowerCase();
+    var paths = {
+      apps: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+      tutoriales: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+      noticias: '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8z"/>',
+      tips: '<path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/>',
+      ia: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/>',
+      opinion: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+      herramientas: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+      juegos: '<path d="M6 11h4M8 9v4M15 12h.01M18 10h.01M17.32 5H6.68a4 4 0 0 0-3.98 3.6L2 17a2 2 0 0 0 3.7 1.1L8 14h8l2.3 4.1A2 2 0 0 0 22 17l-.7-8.4A4 4 0 0 0 17.32 5z"/>',
+      "reseñas": '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>'
+    };
+    var inner = paths[k] || '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.2"/>';
+    return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
+  }
+  function sectionsList() {
+    var map = {};
+    allPosts.forEach(function (p) {
+      if (isService(p)) return;
+      (p.sections || []).forEach(function (s) {
+        var k = String(s).toLowerCase();
+        if (!map[k]) map[k] = { name: s, count: 0 };
+        map[k].count++;
+      });
+    });
+    return Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) { return b.count - a.count; });
+  }
+  function renderSections() {
+    var list = sectionsList();
+    var total = allPosts.filter(function (p) { return !isService(p); }).length;
+    var html = '<button type="button" class="sec-btn' + (section === "todas" ? " on" : "") + '" data-sec="todas">' + secIcon("todas") + 'Todo<span class="n">' + total + '</span></button>';
+    html += list.map(function (s) {
+      return '<button type="button" class="sec-btn' + (section.toLowerCase() === s.name.toLowerCase() ? " on" : "") + '" data-sec="' + esc(s.name) + '">' + secIcon(s.name) + esc(s.name) + '<span class="n">' + s.count + '</span></button>';
+    }).join("");
+    document.getElementById("sec-menu").innerHTML = html;
+  }
   function filtered() {
     return allPosts.filter(function (p) {
       if (isService(p)) return false;
+      if (section !== "todas" && (p.sections || []).map(function (s) { return String(s).toLowerCase(); }).indexOf(section.toLowerCase()) < 0) return false;
       if (filter !== "todos" && postType(p) !== filter) return false;
       if (query && plain(p.text).toLowerCase().indexOf(query) < 0) return false;
       return true;
@@ -404,7 +459,10 @@
     box.innerHTML = list.length ? list.map(renderPost).join("") : '<div class="state"><b>Nada guardado todavía.</b>Toca Guardar en cualquier publicación.</div>';
   }
   function renderTopics() {
-    var topics = [
+    var secs = sectionsList();
+    var topics = secs.length ? secs.map(function (s) {
+      return { name: s.name, q: "", desc: s.count + (s.count === 1 ? " publicación" : " publicaciones") + " en esta sección.", sec: s.name };
+    }) : [
       { name: "Tecnología", q: "", desc: "Lo último en tecnología." },
       { name: "Apps", q: "app", desc: "Apps, Android y herramientas." },
       { name: "Tutoriales", q: "cómo", desc: "Paso a paso, para aprender." },
@@ -413,7 +471,7 @@
       { name: "Herramientas", q: "herramienta", desc: "Utilidades que uso a diario." }
     ];
     document.getElementById("topics").innerHTML = topics.map(function (t) {
-      return '<div class="card" data-topic="' + esc(t.q) + '"><b>' + esc(t.name) + '</b><p>' + esc(t.desc) + '</p><span class="n">Ver publicaciones →</span></div>';
+      return '<div class="card" data-topic="' + esc(t.q) + '"' + (t.sec ? ' data-sec="' + esc(t.sec) + '"' : "") + '><b>' + esc(t.name) + '</b><p>' + esc(t.desc) + '</p><span class="n">Ver publicaciones →</span></div>';
     }).join("");
     var top = allPosts.filter(function (p) { return !isService(p) && typeof p.views === "number"; }).sort(function (a, b) { return b.views - a.views; }).slice(0, 3);
     document.getElementById("top-viewed").innerHTML = top.length ? top.map(renderPost).join("") : '<div class="state">Aún no hay vistas registradas.</div>';
@@ -486,8 +544,14 @@
   });
   document.getElementById("topics").addEventListener("click", function (e) {
     var c = e.target.closest(".card"); if (!c) return;
+    var sec = c.getAttribute("data-sec");
+    if (sec) { section = sec; renderSections(); }
     query = c.getAttribute("data-topic") || ""; document.getElementById("search").value = query;
     showView("inicio"); renderFeed();
+  });
+  document.getElementById("sec-menu").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-sec]"); if (!b) return;
+    section = b.getAttribute("data-sec"); renderSections(); renderFeed();
   });
   document.querySelector("#view-autor").addEventListener("click", function (e) {
     var c = e.target.closest("[data-goto]"); if (c) showView(c.getAttribute("data-goto"));
@@ -605,18 +669,18 @@
         renderCarousel(j.carousel || []);
         if (!posts.length) { showState("<b>Aún no hay publicaciones.</b>Vuelve pronto, el primer post está en camino."); return; }
         allPosts = posts;
-        if (initial) { renderFeed(); renderTopics(); renderProfile(); firstId = posts[posts.length - 1].id; document.getElementById("stat-updated").textContent = fmtDate(Math.floor(Date.now() / 1000)).split(" · ")[1] || ""; var h = location.hash || ""; if (h.indexOf("#post-") === 0) { var el = document.querySelector('article[data-id="' + h.slice(6) + '"]'); if (el) setTimeout(function () { el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 100); } }
+        if (initial) { renderFeed(); renderTopics(); renderSections(); renderProfile(); firstId = posts[posts.length - 1].id; document.getElementById("stat-updated").textContent = fmtDate(Math.floor(Date.now() / 1000)).split(" · ")[1] || ""; var h = location.hash || ""; if (h.indexOf("#post-") === 0) { var el = document.querySelector('article[data-id="' + h.slice(6) + '"]'); if (el) setTimeout(function () { el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 100); } }
         else if (posts[posts.length - 1].id !== firstId) {
           toast.textContent = "Hay publicaciones nuevas · Ver"; toast.classList.add("show");
-          toast.onclick = function () { toast.classList.remove("show"); allPosts = posts; renderFeed(); firstId = posts[posts.length - 1].id; window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }); };
-        } else { renderFeed(); }
+          toast.onclick = function () { toast.classList.remove("show"); allPosts = posts; renderFeed(); renderSections(); firstId = posts[posts.length - 1].id; window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }); };
+        } else { renderFeed(); renderSections(); }
       })
       .catch(function () {
         var cached = lsGet("blogbum_cache", null);
         if (cached && cached.posts && cached.posts.length) {
           allPosts = cached.posts.filter(function (p) { return !isService(p); }).sort(function (a, b) { return (a.date - b.date) || (a.id - b.id); });
           renderCarousel(cached.carousel || []);
-          renderFeed();
+          renderFeed(); renderSections();
           if (initial) { renderTopics(); renderProfile(); }
           toastMsg("Sin conexión · mostrando lo último guardado");
           return;
