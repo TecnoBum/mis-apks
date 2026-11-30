@@ -31,24 +31,24 @@
 
   /* ===== Encabezado ===== */
   header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
-  .bar { max-width: 760px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 10px; }
+  .bar { max-width: 980px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 10px; }
   .brand { display: inline-flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 800; letter-spacing: -0.5px; cursor: pointer; white-space: nowrap; }
   .brand span { color: var(--accent); }
   .logo-mark { width: 34px; height: 34px; border-radius: 11px; background: linear-gradient(135deg, #1d4ed8, #2563eb 55%, #38bdf8); display: inline-flex; align-items: center; justify-content: center; color: #fff; flex: none; box-shadow: 0 3px 10px rgba(37,99,235,.35); }
-  .live { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 5px 10px; white-space: nowrap; }
+  .live { display: none; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 5px 10px; white-space: nowrap; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: pulse 2s infinite; }
   @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.45); } 70% { box-shadow: 0 0 0 7px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
-  nav { display: flex; gap: 2px; margin-left: auto; }
-  nav button { border: none; background: none; color: var(--muted); font-size: 14px; font-weight: 600; padding: 8px 10px; border-radius: 999px; cursor: pointer; }
+  nav { display: flex; gap: 2px; margin-left: auto; flex: none; }
+  nav button { border: none; background: none; color: var(--muted); font-size: 14px; font-weight: 600; padding: 8px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
   nav button.active { background: var(--accent-soft); color: var(--accent); }
   .icon-btn { position: relative; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 50%; width: 36px; height: 36px; cursor: pointer; font-size: 16px; flex: none; display: flex; align-items: center; justify-content: center; transition: transform .15s ease, background .15s ease; }
   .icon-btn:active { transform: scale(.92); }
   .avatar-btn { background: var(--accent); color: #fff; font-weight: 800; font-size: 15px; border: none; }
-  .header-search { display: none; flex: 1; min-width: 0; max-width: 260px; }
+  .header-search { display: none; flex: 1; min-width: 0; max-width: 200px; }
   .header-search input { width: 100%; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 8px 14px 8px 34px; font-size: 14px; outline: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 11px center; }
   .header-search input:focus { border-color: var(--accent); }
   #menu-btn { display: none; }
-  .mobile-nav { display: none; max-width: 760px; margin: 0 auto; padding: 0 16px 12px; gap: 6px; flex-wrap: wrap; }
+  .mobile-nav { display: none; max-width: 980px; margin: 0 auto; padding: 0 16px 12px; gap: 6px; flex-wrap: wrap; }
   .mobile-nav.open { display: flex; }
   .mobile-nav button { border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
   .mobile-nav button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
@@ -91,7 +91,9 @@
   .toolbar input:focus { border-color: var(--accent); }
   .sort-wrap { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
   .sort-wrap label { font-size: 13px; font-weight: 700; color: var(--muted); }
-  .sort-wrap select { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 8px 12px; font-size: 14px; font-weight: 600; outline: none; cursor: pointer; }
+  .sort-seg { display: inline-flex; background: var(--chip); border-radius: 999px; padding: 3px; gap: 2px; }
+  .sort-seg button { border: none; background: none; color: var(--muted); font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-family: inherit; }
+  .sort-seg button.on { background: var(--card); color: var(--ink); box-shadow: var(--shadow-sm); }
   .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
   .chip { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 600; cursor: pointer; transition: transform .15s ease; }
   .chip:active { transform: scale(.95); }
@@ -104,18 +106,20 @@
   /* ===== Publicaciones ===== */
   .post { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-bottom: 18px; box-shadow: var(--shadow-sm); overflow: hidden; animation: fadeUp .35s ease both; }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-  .post .text { font-size: 17.5px; line-height: 1.65; overflow-wrap: break-word; }
+  .post .text { font-size: 17.5px; line-height: 1.65; overflow-wrap: break-word; text-align: justify; hyphens: auto; }
+  .post .text b, .post .text strong { font-weight: 400; }
   .post .text pre { background: var(--chip); border-radius: 10px; padding: 12px; overflow-x: auto; font-size: 14px; margin: 10px 0; }
   .post .text code { background: var(--chip); border-radius: 6px; padding: 1px 6px; font-size: .88em; }
   .post .text pre code { background: none; padding: 0; }
   .post .text .spoiler { background: #111; color: #111; border-radius: 4px; padding: 0 4px; cursor: pointer; }
   .post .text .spoiler:hover { color: #fff; }
-  .post-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: nowrap; margin-bottom: 12px; }
+  .post-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: nowrap; margin-bottom: 12px; }
   .post-who { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; cursor: pointer; }
   .post-who b { font-size: 16px; letter-spacing: -.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .post-who small { display: block; font-size: 12px; color: var(--muted); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .post-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #1d4ed8, #38bdf8); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 800; flex: none; box-shadow: 0 0 0 2px var(--card), 0 0 0 3.5px var(--line); }
   .post-when { flex: none; display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .post-right { display: inline-flex; align-items: center; gap: 6px; flex: none; }
   .post-when svg { flex: none; }
   .post-head + .media { margin-top: 0; }
   .post-menu { position: relative; flex: none; }
@@ -254,20 +258,6 @@
   .btn.danger { background: var(--danger); }
   .btn.block { width: 100%; }
 
-  /* ===== Editor / composer ===== */
-  .ed-tools { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-  .ed-tools button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 7px 12px; font-size: 14px; font-weight: 700; cursor: pointer; min-width: 40px; }
-  .ed-tools button:active { background: var(--accent-soft); color: var(--accent); }
-  .editor { border: 1px solid var(--line); border-radius: 14px; min-height: 150px; padding: 12px 14px; background: var(--card); color: var(--ink); font-size: 16px; line-height: 1.6; outline: none; overflow-wrap: break-word; }
-  .editor:focus { border-color: var(--accent); }
-  .editor:empty::before { content: attr(data-ph); color: var(--muted); pointer-events: none; }
-  .editor b { font-weight: 800; }
-  .composer-img { margin-top: 10px; }
-  .composer-img img { width: 100%; border-radius: 14px; display: block; }
-  .composer-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-  .composer-actions .btn { margin-top: 12px; }
-  .preview-label { font-size: 13px; font-weight: 700; color: var(--muted); margin: 18px 0 8px; text-transform: uppercase; letter-spacing: .4px; }
-
   /* ===== Notificaciones ===== */
   .notif { display: flex; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 10px; cursor: pointer; box-shadow: var(--shadow-sm); text-align: left; width: 100%; color: var(--ink); font-family: inherit; }
   .notif.unread { border-color: var(--accent); background: var(--accent-soft); }
@@ -283,8 +273,6 @@
   .bn-item { position: relative; flex: 1; border: none; background: none; color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 0 2px; font-family: inherit; }
   .bn-item.active { color: var(--accent); }
   .bn-item.active::before { content: ""; position: absolute; top: -7px; left: 50%; transform: translateX(-50%); width: 26px; height: 3px; border-radius: 999px; background: var(--accent); }
-  .bn-plus { flex: none; width: 52px; height: 52px; margin: -22px 6px 0; border-radius: 50%; border: 3px solid var(--card); background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 16px rgba(37,99,235,.4); }
-  .bn-plus:active { transform: scale(.93); }
   .bn-item .nav-badge { top: 0; right: calc(50% - 20px); }
 
   /* ===== Estados, toast, modal, lightbox, skeleton, carrusel ===== */
@@ -331,8 +319,17 @@
   body.text-lg .post .text { font-size: 19.5px; }
   body.text-xl .post .text { font-size: 22px; }
   @media (min-width: 641px) {
-    .header-search { display: block; }
     #to-top { bottom: 20px; }
+  }
+  @media (min-width: 1100px) {
+    .header-search { display: block; }
+  }
+  @media (min-width: 1150px) {
+    .live { display: inline-flex; }
+  }
+  @media (max-width: 700px) {
+    nav button { padding: 8px 7px; font-size: 13px; }
+    .bar { gap: 6px; }
   }
   @media (max-width: 640px) {
     nav { display: none; }
@@ -387,8 +384,6 @@
       <button data-view="explorar">Explorar</button>
       <button data-view="autor">Autor</button>
       <button data-view="guardados">Guardados<span class="nav-badge saved-badge"></span></button>
-      <button data-view="perfil">Perfil</button>
-      <button data-view="nueva">+ Nueva</button>
     </nav>
     <button class="icon-btn" id="notif-btn" title="Notificaciones" aria-label="Notificaciones"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="nav-badge notif-badge"></span></button>
     <button class="icon-btn" id="theme-btn" title="Modo oscuro / claro" aria-label="Cambiar tema"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
@@ -413,7 +408,7 @@
     </div>
     <div id="carousel"></div>
     <div class="toolbar"><input id="search" type="search" placeholder="Buscar en el blog…"><button class="chip" id="textsize-btn" type="button" title="Tamaño del texto">A</button><button class="chip" id="refresh-btn" type="button">Actualizar</button></div>
-    <div class="sort-wrap"><label for="sort-sel">Ordenar por</label><select id="sort-sel"><option value="recent">Más recientes</option><option value="popular">Más populares</option></select></div>
+    <div class="sort-wrap"><label>Ordenar por</label><div class="sort-seg" id="sort-seg"><button type="button" data-sort="recent" class="on">Recientes</button><button type="button" data-sort="popular">Populares</button></div></div>
     <div class="chips" id="chips">
       <button class="chip" data-filter="foto">Fotos</button>
       <button class="chip" data-filter="video">Videos</button>
@@ -422,7 +417,7 @@
       <button class="chip" data-filter="documento">Archivos</button>
     </div>
     <div class="sec-menu" id="sec-menu"></div>
-    <div class="sec-hint" id="sec-hint" style="display:none;">El autor marca las secciones con #etiquetas en cada publicación.</div>
+    <div class="sec-hint" id="sec-hint" style="display:none;">Usa #etiquetas en el canal para crear secciones.</div>
     <div class="filters-bar" id="active-filters"></div>
     <div class="feed-meta" id="feed-meta"></div>
     <div id="home-sections"></div>
@@ -488,42 +483,13 @@
     <div id="notif-list"></div>
   </section>
 
-  <section class="view" id="view-nueva">
-    <h2>Nueva publicación</h2>
-    <p class="sub">Prepara tu publicación y compártela en el canal de Telegram. Los borradores se guardan en tu teléfono.</p>
-    <div class="profile-form">
-      <label for="comp-title">Título</label>
-      <input id="comp-title" maxlength="120" placeholder="Título de la publicación (opcional)">
-      <label>Texto</label>
-      <div class="ed-tools">
-        <button type="button" data-ed="bold"><b>B</b></button>
-        <button type="button" data-ed="italic"><i>I</i></button>
-        <button type="button" data-ed="link">Enlace</button>
-        <button type="button" id="comp-img-btn">Imagen</button>
-      </div>
-      <div class="editor" id="comp-editor" contenteditable="true" data-ph="Escribe aquí tu publicación…"></div>
-      <input type="file" id="comp-img" accept="image/*" style="display:none">
-      <div class="composer-img" id="comp-img-preview"></div>
-      <label for="comp-tags">Etiquetas (máx. 3, separadas por comas)</label>
-      <input id="comp-tags" maxlength="80" placeholder="IA, Apps, Tutoriales">
-      <div class="preview-label">Vista previa</div>
-      <div id="comp-preview"></div>
-      <div class="composer-actions">
-        <button class="btn" id="comp-save-draft" type="button">Guardar borrador</button>
-        <button class="btn ghost" id="comp-copy" type="button">Copiar para Telegram</button>
-        <button class="btn ghost" id="comp-clear" type="button">Limpiar</button>
-      </div>
-    </div>
-    <div class="sec-title"><h3>Mis borradores</h3></div>
-    <div id="draft-list"></div>
-  </section>
 </main>
 
 <nav id="bottom-nav" aria-label="Navegación principal">
   <div class="bn-in">
     <button type="button" class="bn-item active" data-view="inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Inicio</button>
     <button type="button" class="bn-item" data-view="explorar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Explorar</button>
-    <button type="button" class="bn-plus" data-view="nueva" aria-label="Nueva publicación"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button type="button" class="bn-item" data-view="guardados"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Guardados<span class="nav-badge saved-badge"></span></button>
     <button type="button" class="bn-item" data-view="notifs"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Notifs<span class="nav-badge notif-badge"></span></button>
     <button type="button" class="bn-item" data-view="perfil"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Perfil</button>
   </div>
@@ -540,7 +506,7 @@
   var API = "https://ai-telegram-bot-rho.vercel.app/api/blogbum";
   var feed = document.getElementById("feed");
   var toast = document.getElementById("toast");
-  var newestId = 0, timer = null, allPosts = [], filter = "", query = "", lastLoadAt = 0, sortMode = "recent";
+  var newestId = 0, timer = null, allPosts = [], filter = "", query = "", lastLoadAt = 0, sortMode = lsGet("blogbum_sort", "recent");
   var carouselIdx = 0, carouselTimer = null, carouselSlides = [];
   var openComments = {};
   var readObserver = null;
@@ -700,14 +666,14 @@
     var body = visual ? media + (textHtml ? '<div class="text">' + textHtml + '</div>' : "") : (textHtml ? '<div class="text">' + textHtml + '</div>' : "") + media;
     var nC = commentCount(p.id);
     var clock = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
-    return '<article class="post" data-id="' + p.id + '"><div class="post-head"><span class="post-who" data-goto-author="1"><span class="post-avatar">B</span><span style="min-width:0;"><b>BlogBum</b><small>@blogbum · ' + esc(fmtDateShort(p.date)) + '</small></span></span>' + when +
+    return '<article class="post" data-id="' + p.id + '"><div class="post-head"><span class="post-who" data-goto-author="1"><span class="post-avatar">B</span><span style="min-width:0;"><b>BlogBum</b><small>@blogbum · ' + esc(fmtDateShort(p.date)) + '</small></span></span><span class="post-right">' + when +
       '<span class="post-menu"><button type="button" data-menu-btn="' + p.id + '" aria-label="Opciones de la publicación"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>' +
       '<span class="menu-pop" data-menu="' + p.id + '">' +
       '<button type="button" data-menu-act="copy" data-id="' + p.id + '"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Copiar enlace</button>' +
       '<button type="button" data-menu-act="share" data-id="' + p.id + '"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir</button>' +
       '<button type="button" data-menu-act="save" data-id="' + p.id + '"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>' + (saved ? 'Quitar de guardados' : 'Guardar') + '</button>' +
       '<button type="button" data-menu-act="telegram" data-id="' + p.id + '"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>Ver en Telegram</button>' +
-      '</span></span></div>' +
+      '</span></span></span></div>' +
       secTags + body + renderPoll(p.poll) +
       '<div style="margin-top:10px;"><span class="read-chip">' + clock + readMinutes(p) + ' min de lectura</span></div>' +
       '<div class="actions"><button class="act' + (liked ? ' on' : '') + '" data-act="like" data-id="' + p.id + '"><svg class="ic-heart" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Me gusta</button>' +
@@ -841,7 +807,6 @@
   function renderFeed() {
     var list = filtered();
     var total = allPosts.filter(function (p) { return !isService(p); }).length;
-    document.getElementById("feed-meta").textContent = total + (total === 1 ? " publicación" : " publicaciones") + (lastLoadAt ? " · Actualizado " + fmtWhen(lastLoadAt) : "");
     updateSavedBadge();
     var parts = [];
     if (section !== "todas") parts.push("#" + section);
@@ -850,6 +815,8 @@
     var bar = document.getElementById("active-filters");
     if (parts.length) { bar.innerHTML = "Filtrando por: " + parts.map(esc).join(" · ") + '<button type="button" id="clear-filters">Limpiar</button>'; bar.classList.add("show"); }
     else { bar.innerHTML = ""; bar.classList.remove("show"); }
+    document.getElementById("home-sections").style.display = parts.length ? "none" : "";
+    document.getElementById("feed-meta").textContent = (parts.length ? list.length + " de " + total + " publicaciones" : total + (total === 1 ? " publicación" : " publicaciones")) + (lastLoadAt ? " · Actualizado " + fmtWhen(lastLoadAt) : "");
     if (!list.length) { feed.innerHTML = '<div class="state"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8 11h6"/></svg><b>Sin resultados.</b>Prueba con otro filtro o búsqueda.</div>'; return; }
     feed.innerHTML = list.map(renderPost).join("");
     renderHomeSections();
@@ -957,7 +924,6 @@
       box.innerHTML = '<div class="profile-hero">' + heroAv + '<h3>' + esc(prof.name) + '</h3><div class="handle">@' + esc(prof.user || "") + '</div><p class="bio">' + esc(prof.bio || "") + '</p><div class="since">Tema favorito: ' + esc(prof.fav || "—") + (prof.createdAt ? ' · Miembro desde ' + esc(fmtDateShort(prof.createdAt)) : '') + '</div></div>' +
         '<div class="stats"><div class="stat"><b>' + savedIds().length + '</b><span>Guardadas</span></div><div class="stat"><b>' + likedIds().length + '</b><span>Me gusta</span></div><div class="stat"><b>' + totalComments() + '</b><span>Comentarios</span></div><div class="stat"><b>' + Object.keys(read).length + '</b><span>Leídas</span></div></div>' +
         '<div class="sec-title"><h3>Historial de lectura</h3></div>' + (histHtml || '<p style="color:var(--muted);font-size:14px;">Aún no has leído ninguna publicación. Aparecerán aquí.</p>') +
-        '<div class="sec-title"><h3>Mis borradores</h3></div><p style="color:var(--muted);font-size:14px;">' + lsGet("blogbum_drafts", []).length + ' borrador(es) guardado(s). <a href="#" id="goto-drafts">Ver en Nueva publicación</a></p>' +
         '<button class="btn" id="edit-profile">Editar perfil</button> <button class="btn ghost" id="del-profile">Borrar perfil</button>';
       document.getElementById("edit-profile").onclick = function () { renderProfileForm(prof); };
       document.getElementById("del-profile").onclick = function () {
@@ -965,8 +931,6 @@
         if (btn.getAttribute("data-confirm") === "1") { localStorage.removeItem("blogbum_profile"); renderProfile(); renderFeed(); }
         else { btn.setAttribute("data-confirm", "1"); btn.textContent = "¿Seguro? Toca de nuevo para borrar"; setTimeout(function () { btn.removeAttribute("data-confirm"); btn.textContent = "Borrar perfil"; }, 3000); }
       };
-      var gd = document.getElementById("goto-drafts");
-      if (gd) gd.addEventListener("click", function (e) { e.preventDefault(); showView("nueva"); });
     } else {
       applyAvatarBtn();
       renderProfileForm(null);
@@ -1050,120 +1014,6 @@
     renderNotifs(); toastMsg("Notificaciones marcadas como leídas");
   });
 
-  /* ===== Editor de publicaciones (borradores locales) ===== */
-  var compImg = null;
-  function compTags() {
-    var raw = document.getElementById("comp-tags").value || "";
-    return raw.split(",").map(function (t) { return t.trim().replace(/^#+/, ""); }).filter(function (t) { return t; }).slice(0, 3);
-  }
-  function updatePreview() {
-    var title = (document.getElementById("comp-title").value || "").trim();
-    var ed = document.getElementById("comp-editor");
-    var html = ed.innerHTML || "";
-    var tags = compTags();
-    var box = document.getElementById("comp-preview");
-    if (!title && plain(html).trim() === "" && !compImg) { box.innerHTML = '<p style="color:var(--muted);font-size:14px;">La vista previa aparecerá aquí mientras escribes.</p>'; return; }
-    box.innerHTML = '<article class="post" style="margin-bottom:0;"><div class="post-head"><span class="post-who"><span class="post-avatar">B</span><span style="min-width:0;"><b>BlogBum</b><small>@blogbum · Vista previa</small></span></span></div>' +
-      (tags.length ? '<div class="sec-tags">' + tags.map(function (t) { return '<span class="sec-tag">#' + esc(t) + '</span>'; }).join("") + '</div>' : "") +
-      (compImg ? '<div class="media"><img class="photo" src="' + esc(compImg) + '" alt=""></div>' : "") +
-      (title ? '<div class="text"><b>' + esc(title) + '</b></div>' : "") +
-      (plain(html).trim() ? '<div class="text">' + html + '</div>' : "") + '</article>';
-  }
-  function renderDrafts() {
-    var list = lsGet("blogbum_drafts", []);
-    var box = document.getElementById("draft-list");
-    if (!list.length) { box.innerHTML = '<p style="color:var(--muted);font-size:14px;">No tienes borradores guardados.</p>'; return; }
-    box.innerHTML = list.map(function (d) {
-      return '<div class="hist-item" style="cursor:default;"><span style="min-width:0;flex:1;"><b>' + esc(d.title || firstLine({ text: d.html }) || "Sin título") + '</b><span>' + esc(fmtWhen(d.ts)) + (d.tags && d.tags.length ? ' · #' + d.tags.join(" #") : '') + '</span></span><button type="button" class="chip" data-load-draft="' + d.id + '">Cargar</button><button type="button" class="chip" data-del-draft="' + d.id + '">Eliminar</button></div>';
-    }).join("");
-  }
-  function compPlainText() {
-    var title = (document.getElementById("comp-title").value || "").trim();
-    var text = plain(document.getElementById("comp-editor").innerHTML);
-    var tags = compTags();
-    var out = "";
-    if (title) out += title + "\n\n";
-    out += text;
-    if (tags.length) out += "\n\n" + tags.map(function (t) { return "#" + t; }).join(" ");
-    return out;
-  }
-  document.getElementById("comp-editor").addEventListener("input", updatePreview);
-  document.getElementById("comp-title").addEventListener("input", updatePreview);
-  document.getElementById("comp-tags").addEventListener("input", updatePreview);
-  document.querySelectorAll("[data-ed]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var ed = document.getElementById("comp-editor");
-      ed.focus();
-      var cmd = b.getAttribute("data-ed");
-      if (cmd === "link") {
-        var url = prompt("Enlace (https://…):", "https://");
-        if (url) document.execCommand("createLink", false, url);
-      } else {
-        document.execCommand(cmd === "bold" ? "bold" : "italic", false, null);
-      }
-      updatePreview();
-    });
-  });
-  document.getElementById("comp-img-btn").addEventListener("click", function () { document.getElementById("comp-img").click(); });
-  document.getElementById("comp-img").addEventListener("change", function (e) {
-    var f = e.target.files && e.target.files[0];
-    if (!f) return;
-    var r = new FileReader();
-    r.onload = function () { compImg = r.result; document.getElementById("comp-img-preview").innerHTML = '<img src="' + esc(compImg) + '" alt="">'; updatePreview(); };
-    r.readAsDataURL(f);
-  });
-  document.getElementById("comp-save-draft").addEventListener("click", function () {
-    if (plain(document.getElementById("comp-editor").innerHTML).trim() === "" && !compImg && !(document.getElementById("comp-title").value || "").trim()) { toastMsg("Escribe algo primero"); return; }
-    var list = lsGet("blogbum_drafts", []);
-    list.unshift({ id: Date.now(), title: (document.getElementById("comp-title").value || "").trim(), html: document.getElementById("comp-editor").innerHTML, img: compImg, tags: compTags(), ts: Math.floor(Date.now() / 1000) });
-    lsSet("blogbum_drafts", list.slice(0, 20));
-    renderDrafts(); toastMsg("Borrador guardado");
-  });
-  document.getElementById("comp-copy").addEventListener("click", function () {
-    var text = compPlainText();
-    if (!text.trim()) { toastMsg("Escribe algo primero"); return; }
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { toastMsg("Copiado: pégalo en el canal de Telegram"); }).catch(function () { toastMsg("No se pudo copiar"); });
-    else toastMsg("Tu navegador no permite copiar");
-  });
-  document.getElementById("comp-clear").addEventListener("click", function () {
-    document.getElementById("comp-title").value = "";
-    document.getElementById("comp-editor").innerHTML = "";
-    document.getElementById("comp-tags").value = "";
-    compImg = null;
-    document.getElementById("comp-img-preview").innerHTML = "";
-    updatePreview();
-  });
-  document.getElementById("draft-list").addEventListener("click", function (e) {
-    var loadBtn = e.target.closest("[data-load-draft]");
-    if (loadBtn) {
-      var id = parseInt(loadBtn.getAttribute("data-load-draft"), 10);
-      var list = lsGet("blogbum_drafts", []);
-      for (var i = 0; i < list.length; i++) if (list[i].id === id) {
-        document.getElementById("comp-title").value = list[i].title || "";
-        document.getElementById("comp-editor").innerHTML = list[i].html || "";
-        document.getElementById("comp-tags").value = (list[i].tags || []).join(", ");
-        compImg = list[i].img || null;
-        document.getElementById("comp-img-preview").innerHTML = compImg ? '<img src="' + esc(compImg) + '" alt="">' : "";
-        updatePreview();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        toastMsg("Borrador cargado");
-        break;
-      }
-      return;
-    }
-    var delBtn = e.target.closest("[data-del-draft]");
-    if (delBtn) {
-      if (delBtn.getAttribute("data-confirm") === "1") {
-        var did = parseInt(delBtn.getAttribute("data-del-draft"), 10);
-        lsSet("blogbum_drafts", lsGet("blogbum_drafts", []).filter(function (d) { return d.id !== did; }));
-        renderDrafts(); toastMsg("Borrador eliminado");
-      } else {
-        delBtn.setAttribute("data-confirm", "1"); delBtn.textContent = "¿Seguro?";
-        setTimeout(function () { delBtn.removeAttribute("data-confirm"); delBtn.textContent = "Eliminar"; }, 3000);
-      }
-    }
-  });
-
   function showView(name) {
     document.querySelectorAll(".view").forEach(function (v) { v.classList.remove("active"); });
     var el = document.getElementById("view-" + name); if (el) el.classList.add("active");
@@ -1174,7 +1024,6 @@
     if (name === "perfil") renderProfile();
     if (name === "explorar") renderExplore();
     if (name === "notifs") renderNotifs();
-    if (name === "nueva") { renderDrafts(); updatePreview(); }
     window.scrollTo({ top: 0 });
   }
   document.querySelectorAll("[data-view]").forEach(function (b) { b.addEventListener("click", function () { showView(b.getAttribute("data-view")); }); });
@@ -1220,7 +1069,13 @@
   document.getElementById("search-top").addEventListener("input", function (e) { setQuery(e.target.value); if (!document.getElementById("view-inicio").classList.contains("active")) showView("inicio"); });
   document.getElementById("search-explore").addEventListener("input", function (e) { setQuery(e.target.value); });
   document.getElementById("search-explore").addEventListener("keydown", function (e) { if (e.key === "Enter") showView("inicio"); });
-  document.getElementById("sort-sel").addEventListener("change", function (e) { sortMode = e.target.value; renderFeed(); });
+  function setSort(m) {
+    sortMode = m; lsSet("blogbum_sort", m);
+    document.querySelectorAll("#sort-seg button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-sort") === m); });
+    renderFeed();
+  }
+  document.querySelectorAll("#sort-seg button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-sort") === sortMode); });
+  document.getElementById("sort-seg").addEventListener("click", function (e) { var b = e.target.closest("[data-sort]"); if (b) setSort(b.getAttribute("data-sort")); });
   document.getElementById("refresh-btn").addEventListener("click", function () {
     var b = document.getElementById("refresh-btn"); b.textContent = "Actualizando…";
     fetch(API + "?refresh=1&t=" + Date.now(), { cache: "no-store" }).then(function () { return load(false); }).finally(function () { b.textContent = "Actualizar"; });
@@ -1249,8 +1104,8 @@
     authorTab = b.getAttribute("data-tab"); renderAuthorFeed();
   });
   document.getElementById("cats-all").addEventListener("click", function () { section = "todas"; renderSections(); showView("inicio"); renderFeed(); });
-  document.getElementById("pop-all").addEventListener("click", function () { sortMode = "popular"; document.getElementById("sort-sel").value = "popular"; showView("inicio"); renderFeed(); });
-  document.getElementById("latest-all").addEventListener("click", function () { sortMode = "recent"; document.getElementById("sort-sel").value = "recent"; showView("inicio"); renderFeed(); });
+  document.getElementById("pop-all").addEventListener("click", function () { showView("inicio"); setSort("popular"); });
+  document.getElementById("latest-all").addEventListener("click", function () { showView("inicio"); setSort("recent"); });
   document.getElementById("sec-menu").addEventListener("click", function (e) {
     var b = e.target.closest("[data-sec]"); if (!b) return;
     section = b.getAttribute("data-sec"); renderSections(); renderFeed();
@@ -1263,13 +1118,13 @@
   document.addEventListener("click", function (e) {
     if (!e.target.closest(".post-menu")) document.querySelectorAll(".menu-pop.show").forEach(function (m) { m.classList.remove("show"); });
     var tag = e.target.closest(".sec-tag");
-    if (tag && !tag.closest("#comp-preview")) { section = tag.textContent.replace("#", "").trim(); renderSections(); renderFeed(); showView("inicio"); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    if (tag) { section = tag.textContent.replace("#", "").trim(); renderSections(); renderFeed(); showView("inicio"); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     var gotoPost = e.target.closest("[data-goto-post]");
     if (gotoPost) { goToPost(parseInt(gotoPost.getAttribute("data-goto-post"), 10)); return; }
     var gotoAuthor = e.target.closest("[data-goto-author]");
     if (gotoAuthor) { showView("autor"); return; }
     var homeSort = e.target.closest("[data-home-sort]");
-    if (homeSort) { sortMode = homeSort.getAttribute("data-home-sort"); document.getElementById("sort-sel").value = sortMode; renderFeed(); var f = document.getElementById("feed"); if (f) f.scrollIntoView({ behavior: "smooth" }); return; }
+    if (homeSort) { setSort(homeSort.getAttribute("data-home-sort")); var f = document.getElementById("feed"); if (f) f.scrollIntoView({ behavior: "smooth" }); return; }
     var menuBtn = e.target.closest("[data-menu-btn]");
     if (menuBtn) {
       var pop = document.querySelector('[data-menu="' + menuBtn.getAttribute("data-menu-btn") + '"]');
@@ -1485,7 +1340,6 @@
   feed.innerHTML = '<div class="skeleton"><div class="sk" style="width:40%"></div><div class="sk" style="width:90%"></div><div class="sk" style="width:75%"></div></div><div class="skeleton"><div class="sk" style="width:35%"></div><div class="sk" style="width:85%"></div><div class="sk" style="width:60%"></div></div><div class="skeleton"><div class="sk" style="width:45%"></div><div class="sk" style="width:80%"></div></div>';
   renderProfile();
   updateNotifBadge();
-  updatePreview();
   load(true);
   timer = setInterval(tick, 30000);
 })();
