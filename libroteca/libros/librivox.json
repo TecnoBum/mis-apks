@@ -1,0 +1,176 @@
+{
+ "lazarillo": {
+  "titulo": "Lazarillo de Tormes",
+  "url_librivox": "https://librivox.org/lazarillo-de-tormes/",
+  "secciones": [
+   {
+    "n": "1",
+    "titulo": "Prologo - Tratado primero: Cuenta Lazaro su vida, y cuyo hijo fue. ",
+    "mp3": "https://www.archive.org/download/lazarillo_0912_librivox/Lazarillo_de_Tormes_1_anonimo_64kb.mp3",
+    "duracion": "1775"
+   },
+   {
+    "n": "2",
+    "titulo": "Tratado Segundo: Como Lazaro se asento con un clerigo, y de las cosas que con el paso.",
+    "mp3": "https://www.archive.org/download/lazarillo_0912_librivox/Lazarillo_de_Tormes_2_anonimo_64kb.mp3",
+    "duracion": "1410"
+   },
+   {
+    "n": "3",
+    "titulo": "Tratado Tercero: Como Lazaro se asento con un escudero, y de lo que le acaecio con el.",
+    "mp3": "https://www.archive.org/download/lazarillo_0912_librivox/Lazarillo_de_Tormes_3_anonimo_64kb.mp3",
+    "duracion": "2220"
+   },
+   {
+    "n": "4",
+    "titulo": "Tratados Cuarto y Quinto: Como Lazaro se asento con un fraile de la Merced, y de lo que le acaecio con el.  Como Lazaro se asento con un buldero, y de las cosas que con el paso.",
+    "mp3": "https://www.archive.org/download/lazarillo_0912_librivox/Lazarillo_de_Tormes_4_anonimo_64kb.mp3",
+    "duracion": "1148"
+   },
+   {
+    "n": "5",
+    "titulo": "Tratados Sexto y Septimo: Como Lazaro se asento con un capellan, y lo que con el paso. Como Lazaro se asento con un alguacil, y de lo que le acaecio con el. ",
+    "mp3": "https://www.archive.org/download/lazarillo_0912_librivox/Lazarillo_de_Tormes_5_anonimo_64kb.mp3",
+    "duracion": "443"
+   }
+  ]
+ },
+ "leyendas": {
+  "titulo": "Leyendas",
+  "url_librivox": "https://librivox.org/leyendas-by-gustavo-adolfo-becquer/",
+  "secciones": [
+   {
+    "n": "1",
+    "titulo": "Creed en Dios",
+    "mp3": "https://www.archive.org/download/leyendas_becquer_1208_librivox/leyendas_01_becquer_64kb.mp3",
+    "duracion": "1402"
+   },
+   {
+    "n": "2",
+    "titulo": "El Cristo de la calavera",
+    "mp3": "https://www.archive.org/download/leyendas_becquer_1208_librivox/leyendas_02_becquer_64kb.mp3",
+    "duracion": "1620"
+   },
+   {
+    "n": "3",
+    "titulo": "El beso",
+    "mp3": "https://www.archive.org/download/leyendas_becquer_1208_librivox/leyendas_03_becquer_64kb.mp3",
+    "duracion": "1788"
+   },
+   {
+    "n": "4",
+    "titulo": "El caudillo de las manos rojas, 1ra parte",
+    "mp3": "https://www.archive.org/download/leyendas_becquer_1208_librivox/leyendas_04a_becquer_64kb.mp3",
+    "duracion": "2020"
+   },
+   {
+    "n": "5",
+    "titulo": "El caudillo de las manos rojas, 2da parte",
+    "mp3": "https://www.archive.org/download/leyendas_becquer_1208_librivox/leyendas_04b_becquer_64kb.mp3",
+    "duracion": "2799"
+   },
+   {
+    "n": "6",
+    "titulo": "El gnomo",
+    "mp3": "https://www.archive.org/download/leyendas_becquer_1208_librivox/leyendas_05_becquer_64kb.mp3",
+    "duracion": "2277"
+   },
+   {
+    "n": "7",
+    "titulo": "El miserere",
+    "mp3": "https://www.archive.org/download/leyendas_becquer_1208_librivox/leyendas_06_becquer_64kb.mp3",
+    "duracion": "1384"
+   },
+   {
+    "n": "8",
+    "titulo": "El monte de las ánimas",
+    "mp3": "https://www.archive.org/download/leyendas_becquer_1208_librivox/leyendas_07_becquer_64kb.mp3",
+    "duracion": "1161"
+   },
+   {
+    "n": "9",
+    "titulo": "El rayo de luna",
+    "mp3": "https://www.archive.org/download/leyendas_becquer_1208_librivox/leyendas_08_becquer_64kb.mp3",
+    "duracion": "1493"
+   },
+   {
+    "n": "10",
+    "titulo": "¡Es raro!",
+    "mp3": "https://www.archive.org/download/leyendas_becquer_1208_librivox/leyendas_09_becquer_64kb.mp3",
+    "duracion": "1395"
+   },
+   {
+    "n": "11",
+    "titulo": "La ajorca de oro",
+    "mp3": "https://www.archive.org/download/leyendas_becquer_1208_librivox/leyendas_10_becquer_64kb.mp3",
+    "duracion": "1005"
+   },
+   {
+    "n": "12",
+    "titulo": "La arquitectura árabe en Toledo",
+    "mp3": "https://www.archive.org/download/leyendas_becquer_1208_librivox/leyendas_11_becquer_64kb.mp3",
+    "duracion": "1118"
+   },
+   {
+    "n": "13",
+    "titulo": "La corza blanca",
+    "mp3": "https://www.archive.org/download/leyendas_becquer_1208_librivox/leyendas_12_becquer_64kb.mp3",
+    "duracion": "2799"
+   },
+   {
+    "n": "14",
+    "titulo": "La creación",
+    "mp3": "https://www.archive.org/download/leyendas_becquer_1208_librivox/leyendas_13_becquer_64kb.mp3",
+    "duracion": "1025"
+   },
+   {
+    "n": "15",
+    "titulo": "La cruz del Diablo",
+    "mp3": "https://www.archive.org/download/leyendas_becquer_1208_librivox/leyendas_14_becquer_64kb.mp3",
+    "duracion": "2533"
+   },
+   {
+    "n": "16",
+    "titulo": "La cueva de la mora",
+    "mp3": "https://www.archive.org/download/leyendas_becquer_1208_librivox/leyendas_15_becquer_64kb.mp3",
+    "duracion": "749"
+   },
+   {
+    "n": "17",
+    "titulo": "La promesa",
+    "mp3": "https://www.archive.org/download/leyendas_becquer_1208_librivox/leyendas_16_becquer_64kb.mp3",
+    "duracion": "1626"
+   },
+   {
+    "n": "18",
+    "titulo": "La rosa de pasión",
+    "mp3": "https://www.archive.org/download/leyendas_becquer_1208_librivox/leyendas_17_becquer_64kb.mp3",
+    "duracion": "1289"
+   },
+   {
+    "n": "19",
+    "titulo": "Las hojas secas",
+    "mp3": "https://www.archive.org/download/leyendas_becquer_1208_librivox/leyendas_18_becquer_64kb.mp3",
+    "duracion": "523"
+   },
+   {
+    "n": "20",
+    "titulo": "Los ojos verdes",
+    "mp3": "https://www.archive.org/download/leyendas_becquer_1208_librivox/leyendas_19_becquer_64kb.mp3",
+    "duracion": "1240"
+   },
+   {
+    "n": "21",
+    "titulo": "Maese Pérez el organista",
+    "mp3": "https://www.archive.org/download/leyendas_becquer_1208_librivox/leyendas_20_becquer_64kb.mp3",
+    "duracion": "2215"
+   },
+   {
+    "n": "22",
+    "titulo": "Tres fechas",
+    "mp3": "https://www.archive.org/download/leyendas_becquer_1208_librivox/leyendas_21_becquer_64kb.mp3",
+    "duracion": "2832"
+   }
+  ]
+ }
+}

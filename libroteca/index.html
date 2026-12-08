@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6EEDD">
+<title>Libroteca — Libros en español</title>
+<style>
+:root{
+  --papel:#F6EEDD; --superficie:#FFFDF6; --tinta:#3B2A1A; --tinta-suave:#7A6A55;
+  --acento:#7A4A21; --ambar:#C98A2E; --linea:#E4D6BC; --sombra:0 2px 10px rgba(59,42,26,.12);
+  --radio:16px; --fuente:Georgia,'Palatino Linotype','Times New Roman',serif;
+}
+body.noche{
+  --papel:#241A12; --superficie:#32241A; --tinta:#EDE0C8; --tinta-suave:#B49B78;
+  --acento:#E0A458; --ambar:#E0A458; --linea:#4A3826; --sombra:0 2px 10px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--papel);color:var(--tinta);font-family:var(--fuente);min-height:100vh;-webkit-tap-highlight-color:transparent}
+a{color:var(--acento)}
+button{font-family:var(--fuente);cursor:pointer}
+svg{display:block}
+.oculto{display:none!important}
+
+/* Cabecera */
+header{position:sticky;top:0;z-index:20;background:var(--papel);border-bottom:1px solid var(--linea);padding:12px 16px;display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--acento);display:flex;align-items:center;justify-content:center;flex:none}
+.logo svg{width:26px;height:26px;stroke:#FFF7E8}
+header h1{font-size:22px;margin:0;letter-spacing:.5px}
+header p{margin:2px 0 0;font-size:12.5px;color:var(--tinta-suave);font-style:italic}
+header .espacio{flex:1}
+.btn-icono{width:42px;height:42px;border-radius:50%;border:1px solid var(--linea);background:var(--superficie);display:flex;align-items:center;justify-content:center;flex:none}
+.btn-icono svg{width:21px;height:21px;stroke:var(--tinta)}
+
+main{max-width:1060px;margin:0 auto;padding:18px 16px 40px}
+.barra-busqueda{display:flex;gap:10px;margin:4px 0 6px}
+.barra-busqueda .caja{flex:1;display:flex;align-items:center;gap:8px;background:var(--superficie);border:1px solid var(--linea);border-radius:999px;padding:10px 14px}
+.barra-busqueda .caja svg{width:18px;height:18px;stroke:var(--tinta-suave);flex:none}
+.barra-busqueda input{flex:1;border:0;outline:0;background:transparent;color:var(--tinta);font-family:var(--fuente);font-size:16px;min-width:0}
+.aviso-semana{font-size:13.5px;color:var(--tinta-suave);margin:0 0 18px;font-style:italic}
+
+/* Rejilla de libros */
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.tarjeta{background:var(--superficie);border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra);display:flex;flex-direction:column}
+.portada{height:168px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center;color:#FFF7E8;position:relative}
+.portada::after{content:"";position:absolute;inset:10px;border:1px solid rgba(255,247,232,.55);border-radius:8px;pointer-events:none}
+.portada svg{width:34px;height:34px;stroke:#FFF7E8;opacity:.9}
+.portada .t{font-size:19px;line-height:1.25;font-weight:bold;max-width:210px}
+.portada .a{font-size:13px;font-style:italic;opacity:.92}
+.cuerpo-tarjeta{padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cuerpo-tarjeta .desc{font-size:14px;line-height:1.5;color:var(--tinta-suave);margin:0;flex:1}
+.meta{display:flex;gap:12px;font-size:12.5px;color:var(--tinta-suave);align-items:center}
+.meta span{display:flex;gap:5px;align-items:center}
+.meta svg{width:15px;height:15px;stroke:var(--tinta-suave)}
+.acciones{display:flex;gap:8px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 6px;border-radius:999px;border:1px solid var(--acento);font-size:14px;background:transparent;color:var(--acento)}
+.btn svg{width:16px;height:16px;stroke:currentColor}
+.btn.primario{background:var(--acento);color:#FFF7E8}
+.btn.primario svg{stroke:#FFF7E8}
+.btn:disabled{opacity:.45}
+.vacio{padding:40px 10px;text-align:center;color:var(--tinta-suave);font-style:italic}
+
+/* Detalle del libro */
+.detalle{background:var(--superficie);border:1px solid var(--linea);border-radius:var(--radio);box-shadow:var(--sombra);overflow:hidden}
+.detalle .portada{height:210px}
+.detalle .portada .t{font-size:24px;max-width:320px}
+.detalle .cuerpo{padding:18px}
+.detalle h2{margin:0 0 4px;font-size:24px}
+.detalle .autor{color:var(--tinta-suave);font-style:italic;margin:0 0 12px}
+.detalle .desc{line-height:1.6;margin:0 0 16px}
+.botones-detalle{display:flex;flex-wrap:wrap;gap:10px}
+.botones-detalle .btn{flex:1 1 140px;padding:12px 10px}
+.enlace-volver{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--acento);font-size:15px;padding:0;margin-bottom:14px}
+.enlace-volver svg{width:17px;height:17px;stroke:var(--acento)}
+
+/* Lector */
+.lector{background:var(--superficie);border:1px solid var(--linea);border-radius:var(--radio);box-shadow:var(--sombra)}
+.lector .barra{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--linea);flex-wrap:wrap}
+.lector .barra .titulo{flex:1;font-weight:bold;font-size:16px;min-width:140px}
+.lector .texto{padding:22px 22px 10px;font-size:19px;line-height:1.85}
+.lector .texto p{margin:0 0 1.1em;text-align:justify}
+.lector .texto p.centrado{text-align:center}
+.lector .pie{display:flex;align-items:center;gap:10px;padding:14px;border-top:1px solid var(--linea)}
+.progreso{flex:1;height:6px;background:var(--linea);border-radius:99px;overflow:hidden}
+.progreso i{display:block;height:100%;background:var(--ambar)}
+.pie .pag{font-size:13px;color:var(--tinta-suave);white-space:nowrap}
+.btn-pag{width:44px;height:44px;border-radius:50%;border:1px solid var(--acento);background:var(--superficie);display:flex;align-items:center;justify-content:center;flex:none}
+.btn-pag svg{width:20px;height:20px;stroke:var(--acento)}
+.btn-pag:disabled{opacity:.35}
+.chip{font-size:12.5px;border:1px solid var(--linea);background:var(--superficie);color:var(--tinta);border-radius:999px;padding:7px 12px;display:inline-flex;gap:6px;align-items:center}
+.chip svg{width:15px;height:15px;stroke:var(--tinta)}
+.chip.activo{background:var(--acento);color:#FFF7E8;border-color:var(--acento)}
+.chip.activo svg{stroke:#FFF7E8}
+.cargando{padding:60px 20px;text-align:center;color:var(--tinta-suave);font-style:italic}
+
+/* Audio */
+.seccion-audio{display:flex;flex-direction:column;gap:12px;padding:16px}
+.fila-audio{background:var(--superficie);border:1px solid var(--linea);border-radius:12px;padding:12px 14px}
+.fila-audio .t{font-weight:bold;margin:0 0 2px;font-size:15px}
+.fila-audio .d{font-size:12.5px;color:var(--tinta-suave);margin:0 0 10px}
+.fila-audio audio{width:100%;height:40px}
+.fila-audio .descargar{margin-top:8px}
+.link-descarga{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--acento);text-decoration:none}
+.link-descarga svg{width:15px;height:15px;stroke:var(--acento)}
+
+footer{max-width:1060px;margin:0 auto;padding:0 16px 34px;color:var(--tinta-suave);font-size:12.5px;line-height:1.6;text-align:center}
+@media (max-width:560px){
+  .lector .texto{padding:18px 16px 8px;font-size:18px}
+  header h1{font-size:20px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+  <div><h1>Libroteca</h1><p>Libros en español para leer y escuchar</p></div>
+  <div class="espacio"></div>
+  <button class="btn-icono" id="btn-noche" title="Modo noche" aria-label="Modo noche"><svg id="icono-luna" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg id="icono-sol" class="oculto" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+</header>
+
+<main>
+  <!-- Biblioteca -->
+  <section id="vista-biblioteca">
+    <div class="barra-busqueda">
+      <div class="caja">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="busqueda" type="search" placeholder="Buscar por título o autor..." autocomplete="off">
+      </div>
+    </div>
+    <p class="aviso-semana" id="aviso-semana">Libros nuevos cada semana.</p>
+    <div class="rejilla" id="rejilla"></div>
+    <div class="vacio oculto" id="sin-resultados">No encontré ningún libro con esa búsqueda.</div>
+  </section>
+
+  <!-- Detalle -->
+  <section id="vista-detalle" class="oculto">
+    <button class="enlace-volver" id="volver-biblioteca"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> Biblioteca</button>
+    <div class="detalle">
+      <div class="portada" id="detalle-portada"></div>
+      <div class="cuerpo">
+        <h2 id="detalle-titulo"></h2>
+        <p class="autor" id="detalle-autor"></p>
+        <p class="desc" id="detalle-desc"></p>
+        <div class="meta" id="detalle-meta" style="margin-bottom:16px"></div>
+        <div class="botones-detalle">
+          <button class="btn primario" id="btn-leer"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Leer</button>
+          <button class="btn" id="btn-escuchar"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg> Escuchar</button>
+          <button class="btn oculto" id="btn-audiolibro"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg> Audiolibro grabado</button>
+          <a class="btn" id="btn-descargar" download><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> Descargar libro</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lector -->
+  <section id="vista-lector" class="oculto">
+    <button class="enlace-volver" id="volver-detalle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> Volver al libro</button>
+    <div class="lector">
+      <div class="barra">
+        <span class="titulo" id="lector-titulo"></span>
+        <button class="chip" id="btn-letra-menos" title="Letra más pequeña">A−</button>
+        <button class="chip" id="btn-letra-mas" title="Letra más grande">A+</button>
+        <button class="chip" id="btn-escuchar-pagina"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Escuchar</button>
+        <button class="chip oculto" id="btn-parar-voz"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1"/></svg> Parar</button>
+      </div>
+      <div class="texto" id="lector-texto"><div class="cargando">Cargando el libro...</div></div>
+      <div class="pie">
+        <button class="btn-pag" id="btn-pag-antes" title="Página anterior"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <div class="progreso"><i id="barra-progreso" style="width:0%"></i></div>
+        <span class="pag" id="lector-pag">–</span>
+        <button class="btn-pag" id="btn-pag-despues" title="Página siguiente"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Audiolibro grabado -->
+  <section id="vista-audio" class="oculto">
+    <button class="enlace-volver" id="volver-detalle-2"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> Volver al libro</button>
+    <h2 style="margin:4px 0 2px" id="audio-titulo"></h2>
+    <p style="color:var(--tinta-suave);margin:0 0 8px" id="audio-sub"></p>
+    <div id="lista-audio"></div>
+  </section>
+</main>
+
+<footer>Libros de dominio público · Textos: Project Gutenberg · Audiolibros grabados: LibriVox · Libroteca se actualiza cada semana con libros nuevos.</footer>
+<script>
+var ICONO_LIBRO = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
+var ICONO_RELOJ = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>';
+var ICONO_AUDIO = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>';
+var ICONO_DESCARGA = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>';
+
+var CATALOGO_FALLBACK = {"actualizado":"2026-12-08","libros":[
+{"archivo":"libros/don-quijote.txt","audio":null,"autor":"Miguel de Cervantes","color":"#8B5E3C","descripcion":"El hidalgo que confundió molinos con gigantes. La novela más famosa en español.","id":"don-quijote","titulo":"Don Quijote de la Mancha"},
+{"archivo":"libros/lazarillo-de-tormes.txt","audio":{"clave":"lazarillo","tipo":"librivox","url":"https://librivox.org/lazarillo-de-tormes/"},"autor":"Anónimo","color":"#5B7A4A","descripcion":"La vida de un pícaro contada por él mismo. El clásico que inventó la novela picaresca.","id":"lazarillo-de-tormes","titulo":"Lazarillo de Tormes"},
+{"archivo":"libros/becquer-obras-escogidas.txt","audio":{"clave":"leyendas","tipo":"librivox","url":"https://librivox.org/leyendas-by-gustavo-adolfo-becquer/"},"autor":"Gustavo Adolfo Bécquer","color":"#6B4E7A","descripcion":"Leyendas y rimas del poeta sevillano: amor, muerte y misterio.","id":"becquer-obras-escogidas","titulo":"Obras escogidas: Leyendas y Rimas"},
+{"archivo":"libros/azul.txt","audio":null,"autor":"Rubén Darío","color":"#2E6B7A","descripcion":"El libro que cambió la poesía en español. Prosas y versos de Rubén Darío.","id":"azul","titulo":"Azul..."},
+{"archivo":"libros/cuentos-de-amor-locura-y-muerte.txt","audio":null,"autor":"Horacio Quiroga","color":"#7A2E2E","descripcion":"Cuentos de amor, de locura y de muerte en la selva misionera.","id":"cuentos-de-amor-locura-y-muerte","titulo":"Cuentos de Amor, de Locura y de Muerte"},
+{"archivo":"libros/platero-y-yo.txt","audio":null,"autor":"Juan Ramón Jiménez","color":"#C98A2E","descripcion":"Un burrito gris y su poeta pasean por Moguer. El libro más tierno en español.","id":"platero-y-yo","titulo":"Platero y yo"}]};
+
+var catalogo = CATALOGO_FALLBACK;
+var libroActual = null;
+var paginas = [];
+var paginaActual = 0;
+var textoCache = {};
+var minutosCache = {};
+var librivoxCache = null;
+var PALABRAS_POR_PAGINA = 450;
+
+function $(id){ return document.getElementById(id); }
+function mostrarVista(id){
+  ['vista-biblioteca','vista-detalle','vista-lector','vista-audio'].forEach(function(v){ $(v).classList.toggle('oculto', v !== id); });
+  window.scrollTo(0,0);
+  pararVoz();
+}
+function escapar(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function cargarCatalogo(){
+  fetch('libros.json?ts=' + Date.now()).then(function(r){ return r.json(); }).then(function(d){
+    if(d && d.libros && d.libros.length){ catalogo = d; }
+    renderRejilla();
+    if(d && d.actualizado){ $('aviso-semana').textContent = 'Libros nuevos cada semana · Actualizado: ' + d.actualizado + '.'; }
+  }).catch(function(){ renderRejilla(); });
+}
+
+function renderRejilla(){
+  var q = ($('busqueda').value || '').toLowerCase().trim();
+  var lista = catalogo.libros.filter(function(l){
+    return !q || l.titulo.toLowerCase().indexOf(q) !== -1 || l.autor.toLowerCase().indexOf(q) !== -1;
+  });
+  $('sin-resultados').classList.toggle('oculto', lista.length > 0);
+  $('rejilla').innerHTML = lista.map(function(l){
+    var audio = l.audio ? '<span>' + ICONO_AUDIO + ' Audiolibro grabado</span>' : '';
+    return '<article class="tarjeta">' +
+      '<div class="portada" style="background:' + l.color + '">' + ICONO_LIBRO +
+      '<div class="t">' + escapar(l.titulo) + '</div><div class="a">' + escapar(l.autor) + '</div></div>' +
+      '<div class="cuerpo-tarjeta"><p class="desc">' + escapar(l.descripcion) + '</p>' +
+      '<div class="meta">' + audio + '</div>' +
+      '<div class="acciones"><button class="btn primario" data-leer="' + l.id + '">' + ICONO_LIBRO + ' Leer</button>' +
+      '<button class="btn" data-ver="' + l.id + '">Ver libro</button></div>' +
+      '</div></article>';
+  }).join('');
+  document.querySelectorAll('[data-leer]').forEach(function(b){ b.onclick = function(){ abrirLibro(b.getAttribute('data-leer'), true); }; });
+  document.querySelectorAll('[data-ver]').forEach(function(b){ b.onclick = function(){ abrirLibro(b.getAttribute('data-ver'), false); }; });
+}
+
+function libroPorId(id){
+  for(var i=0;i<catalogo.libros.length;i++){ if(catalogo.libros[i].id === id) return catalogo.libros[i]; }
+  return null;
+}
+
+function abrirLibro(id, irALeer){
+  libroActual = libroPorId(id);
+  if(!libroActual) return;
+  var p = $('detalle-portada');
+  p.style.background = libroActual.color;
+  p.innerHTML = ICONO_LIBRO + '<div class="t">' + escapar(libroActual.titulo) + '</div><div class="a">' + escapar(libroActual.autor) + '</div>';
+  $('detalle-titulo').textContent = libroActual.titulo;
+  $('detalle-autor').textContent = libroActual.autor;
+  $('detalle-desc').textContent = libroActual.descripcion;
+  $('btn-audiolibro').classList.toggle('oculto', !libroActual.audio);
+  var dl = $('btn-descargar');
+  dl.href = libroActual.archivo;
+  dl.setAttribute('download', libroActual.id + '.txt');
+  var meta = '';
+  if(libroActual.audio){ meta += '<span>' + ICONO_AUDIO + ' Audiolibro grabado disponible</span>'; }
+  if(minutosCache[libroActual.id]){ meta += '<span>' + ICONO_RELOJ + ' Lectura: ' + minutosCache[libroActual.id] + '</span>'; }
+  $('detalle-meta').innerHTML = meta;
+  mostrarVista('vista-detalle');
+  if(irALeer){ abrirLector(false); }
+  else { precargarMinutos(libroActual); }
+}
+
+function precargarMinutos(libro){
+  if(minutosCache[libro.id] || textoCache[libro.id]) return;
+  fetch(libro.archivo).then(function(r){ return r.text(); }).then(function(t){
+    textoCache[libro.id] = t;
+    var palabras = t.split(/\s+/).length;
+    minutosCache[libro.id] = '≈ ' + Math.max(1, Math.round(palabras / 200)) + ' min';
+  }).catch(function(){});
+}
+
+function paginar(texto){
+  var paras = texto.split(/\n\s*\n/).map(function(p){ return p.trim(); }).filter(function(p){ return p.length > 0; });
+  var pags = [], actual = [], palabras = 0;
+  paras.forEach(function(p){
+    var n = p.split(/\s+/).length;
+    if(palabras + n > PALABRAS_POR_PAGINA && actual.length){ pags.push(actual); actual = []; palabras = 0; }
+    actual.push(p); palabras += n;
+  });
+  if(actual.length) pags.push(actual);
+  return pags;
+}
+
+function abrirLector(escucharAlAbrir){
+  if(!libroActual) return;
+  mostrarVista('vista-lector');
+  $('lector-titulo').textContent = libroActual.titulo;
+  $('lector-texto').innerHTML = '<div class="cargando">Cargando el libro...</div>';
+  var promesa = textoCache[libroActual.id] ? Promise.resolve(textoCache[libroActual.id])
+    : fetch(libroActual.archivo).then(function(r){ if(!r.ok) throw new Error('no'); return r.text(); }).then(function(t){ textoCache[libroActual.id] = t; return t; });
+  promesa.then(function(texto){
+    paginas = paginar(texto);
+    var palabras = texto.split(/\s+/).length;
+    minutosCache[libroActual.id] = '≈ ' + Math.max(1, Math.round(palabras / 200)) + ' min';
+    var guardada = 0;
+    try{ guardada = parseInt(localStorage.getItem('libroteca:pag:' + libroActual.id) || '0', 10) || 0; }catch(e){}
+    paginaActual = Math.min(guardada, paginas.length - 1);
+    renderPagina();
+    if(escucharAlAbrir){ hablarPagina(); }
+  }).catch(function(){
+    $('lector-texto').innerHTML = '<div class="cargando">No se pudo cargar el libro. Revisa tu conexión e inténtalo de nuevo.</div>';
+  });
+}
+
+function renderPagina(){
+  var html = paginas[paginaActual].map(function(p){
+    var centrado = p.length < 60 && /^[A-ZÁÉÍÓÚ0-9 _\-.,:;()«»"']+$/.test(p);
+    return '<p class="' + (centrado ? 'centrado' : '') + '">' + escapar(p).replace(/\n/g, '<br>') + '</p>';
+  }).join('');
+  $('lector-texto').innerHTML = html;
+  $('lector-pag').textContent = 'Página ' + (paginaActual + 1) + ' de ' + paginas.length;
+  $('barra-progreso').style.width = Math.round(((paginaActual + 1) / paginas.length) * 100) + '%';
+  $('btn-pag-antes').disabled = paginaActual === 0;
+  $('btn-pag-despues').disabled = paginaActual >= paginas.length - 1;
+  try{ localStorage.setItem('libroteca:pag:' + libroActual.id, String(paginaActual)); }catch(e){}
+  window.scrollTo(0,0);
+}
+
+function hablar(texto){
+  pararVoz();
+  if(window.LibrotecaTTS && window.LibrotecaTTS.speak){
+    try{ window.LibrotecaTTS.speak(texto); }catch(e){ hablarNavegador(texto); return; }
+  } else {
+    hablarNavegador(texto);
+  }
+  $('btn-escuchar-pagina').classList.add('oculto');
+  $('btn-parar-voz').classList.remove('oculto');
+}
+function hablarNavegador(texto){
+  if(!('speechSynthesis' in window)) return;
+  var u = new SpeechSynthesisUtterance(texto);
+  u.lang = 'es-ES'; u.rate = 1;
+  var voces = speechSynthesis.getVoices();
+  for(var i=0;i<voces.length;i++){ if(voces[i].lang && voces[i].lang.indexOf('es') === 0){ u.voice = voces[i]; break; } }
+  u.onend = function(){ mostrarBtnEscuchar(); };
+  speechSynthesis.speak(u);
+}
+function hablarPagina(){
+  if(!paginas.length) return;
+  hablar(paginas[paginaActual].join('\n'));
+}
+function pararVoz(){
+  try{ if(window.LibrotecaTTS && window.LibrotecaTTS.stop){ window.LibrotecaTTS.stop(); } }catch(e){}
+  try{ if('speechSynthesis' in window){ speechSynthesis.cancel(); } }catch(e){}
+  mostrarBtnEscuchar();
+}
+function mostrarBtnEscuchar(){
+  var a = $('btn-escuchar-pagina'), b = $('btn-parar-voz');
+  if(a){ a.classList.remove('oculto'); }
+  if(b){ b.classList.add('oculto'); }
+}
+
+function abrirAudio(){
+  if(!libroActual || !libroActual.audio) return;
+  mostrarVista('vista-audio');
+  $('audio-titulo').textContent = 'Audiolibro: ' + libroActual.titulo;
+  $('audio-sub').textContent = 'Grabación de LibriVox (dominio público) · ' + libroActual.autor;
+  $('lista-audio').innerHTML = '<div class="cargando">Cargando las pistas...</div>';
+  var promesa = librivoxCache ? Promise.resolve(librivoxCache)
+    : fetch('libros/librivox.json?ts=' + Date.now()).then(function(r){ return r.json(); }).then(function(d){ librivoxCache = d; return d; });
+  promesa.then(function(d){
+    var info = d[libroActual.audio.clave];
+    if(!info || !info.secciones || !info.secciones.length){ throw new Error('sin secciones'); }
+    $('lista-audio').innerHTML = info.secciones.map(function(s, i){
+      var dur = '';
+      if(s.duracion){ var seg = parseInt(s.duracion, 10); if(!isNaN(seg)){ dur = Math.floor(seg / 60) + ':' + String(seg % 60).padStart(2, '0') + ' · '; } }
+      return '<div class="fila-audio"><p class="t">' + (i + 1) + '. ' + escapar(s.titulo || ('Parte ' + (i + 1))) + '</p>' +
+        '<p class="d">' + dur + 'LibriVox</p>' +
+        '<audio controls preload="none" src="' + s.mp3 + '"></audio>' +
+        '<div class="descargar"><a class="link-descarga" href="' + s.mp3 + '" download>' + ICONO_DESCARGA + ' Descargar audio</a></div></div>';
+    }).join('');
+  }).catch(function(){
+    $('lista-audio').innerHTML = '<div class="cargando">No se pudo cargar el audiolibro. Puedes escucharlo en <a href="' + libroActual.audio.url + '" target="_blank" rel="noopener">LibriVox</a>.</div>';
+  });
+}
+
+function aplicarTamano(){
+  var t = 19;
+  try{ t = parseInt(localStorage.getItem('libroteca:fuente') || '19', 10) || 19; }catch(e){}
+  $('lector-texto').style.fontSize = t + 'px';
+}
+function aplicarNoche(){
+  var noche = false;
+  try{ noche = localStorage.getItem('libroteca:noche') === '1'; }catch(e){}
+  document.body.classList.toggle('noche', noche);
+  $('icono-luna').classList.toggle('oculto', noche);
+  $('icono-sol').classList.toggle('oculto', !noche);
+}
+
+$('busqueda').addEventListener('input', renderRejilla);
+$('volver-biblioteca').onclick = function(){ mostrarVista('vista-biblioteca'); };
+$('volver-detalle').onclick = function(){ pararVoz(); abrirLibro(libroActual.id, false); };
+$('volver-detalle-2').onclick = function(){ abrirLibro(libroActual.id, false); };
+$('btn-leer').onclick = function(){ abrirLector(false); };
+$('btn-escuchar').onclick = function(){ abrirLector(true); };
+$('btn-audiolibro').onclick = abrirAudio;
+$('btn-pag-antes').onclick = function(){ if(paginaActual > 0){ pararVoz(); paginaActual--; renderPagina(); } };
+$('btn-pag-despues').onclick = function(){ if(paginaActual < paginas.length - 1){ pararVoz(); paginaActual++; renderPagina(); } };
+$('btn-escuchar-pagina').onclick = hablarPagina;
+$('btn-parar-voz').onclick = pararVoz;
+$('btn-letra-mas').onclick = function(){ var t = parseInt($('lector-texto').style.fontSize || '19', 10); t = Math.min(26, t + 1); $('lector-texto').style.fontSize = t + 'px'; try{ localStorage.setItem('libroteca:fuente', String(t)); }catch(e){} };
+$('btn-letra-menos').onclick = function(){ var t = parseInt($('lector-texto').style.fontSize || '19', 10); t = Math.max(15, t - 1); $('lector-texto').style.fontSize = t + 'px'; try{ localStorage.setItem('libroteca:fuente', String(t)); }catch(e){} };
+$('btn-noche').onclick = function(){
+  var noche = !document.body.classList.contains('noche');
+  document.body.classList.toggle('noche', noche);
+  $('icono-luna').classList.toggle('oculto', noche);
+  $('icono-sol').classList.toggle('oculto', !noche);
+  try{ localStorage.setItem('libroteca:noche', noche ? '1' : '0'); }catch(e){}
+};
+if('speechSynthesis' in window){ speechSynthesis.getVoices(); }
+aplicarTamano();
+aplicarNoche();
+cargarCatalogo();
+</script>
+</body>
+</html>
